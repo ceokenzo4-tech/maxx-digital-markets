@@ -815,6 +815,13 @@ td{color:#e5edf5}
   .proofMeta{grid-template-columns:1fr}
 }
 
+
+/* WITHDRAWAL AUDIT LOGS */
+.auditFilters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.auditAction{font-weight:800;color:#9bdcff}
+.auditDetails{max-width:360px;white-space:normal;word-break:break-word;color:#b8c9d9;font-size:11px;line-height:1.6}
+.auditId{font-family:monospace;font-size:10px;color:#8fa5bc;word-break:break-all}
+
 /* MANUAL PAYOUT ADDITIONS */
 .payoutMeta{margin-top:9px;padding:10px;background:#06111f;border:1px solid #17304a;border-radius:10px;font-size:11px;line-height:1.7}
 .payoutMeta strong{color:#8fa5bc}
@@ -909,6 +916,7 @@ Manage client accounts, trades, deposits, withdrawals and public cryptocurrency 
 <button class="tab active" onclick="showTab('clients',this)">Clients</button>
 <button class="tab" onclick="showTab('deposits',this)">Deposits</button>
 <button class="tab" onclick="showTab('withdrawals',this)">Withdrawals</button>
+<button class="tab" onclick="showTab('audit',this)">Withdrawal Audit Log</button>
 <button class="tab" onclick="showTab('wallets',this)">Deposit Wallets</button>
 </div>
 
@@ -1036,6 +1044,30 @@ No withdrawal requests found.
 </div>
 
 </div>
+</section>
+
+<!-- WITHDRAWAL AUDIT LOG -->
+<section id="auditTab" class="panel hidden">
+  <div class="panelHeader">
+    <div>
+      <h3>Withdrawal Audit Log</h3>
+      <p>Read-only history of withdrawal submissions, approvals, rejections, status changes and payout-detail updates.</p>
+    </div>
+    <div class="auditFilters">
+      <input class="search" id="auditSearch" type="search" placeholder="Search ID, action or actor..." oninput="filterAuditLogs()">
+      <button class="btn btnPrimary btnSmall" type="button" onclick="loadWithdrawalAuditLogs()">Refresh</button>
+    </div>
+  </div>
+  <div class="tableWrap">
+    <table>
+      <thead><tr>
+        <th>Time</th><th>Withdrawal ID</th><th>Action</th><th>Previous Status</th>
+        <th>New Status</th><th>Administrator / Actor ID</th><th>Note / Details</th>
+      </tr></thead>
+      <tbody id="auditLogsBody"></tbody>
+    </table>
+    <div id="auditLogsEmpty" class="empty hidden">No withdrawal audit records found.</div>
+  </div>
 </section>
 
 <!-- WALLETS -->
@@ -1447,6 +1479,7 @@ let withdrawalSettings = {};
 let deposits = [];
 let withdrawals = [];
 let wallets = [];
+let withdrawalAuditLogs = [];
 
 /* ============================
    HELPERS
@@ -3212,6 +3245,74 @@ document.getElementById("payoutModal").addEventListener("click",function(event){
 });
 
 /* ============================
+   WITHDRAWAL AUDIT LOGS
+   Read-only: authenticated admin SELECT is enforced by RLS.
+============================ */
+async function loadWithdrawalAuditLogs(){
+  const body = document.getElementById("auditLogsBody");
+  const empty = document.getElementById("auditLogsEmpty");
+  body.innerHTML = '<tr><td colspan="7" class="empty">Loading audit history...</td></tr>';
+  empty.classList.add("hidden");
+  try{
+    const {data,error} = await db
+      .from("withdrawal_audit_logs")
+      .select("id,withdrawal_id,actor_id,action,previous_status,new_status,admin_note,details,created_at")
+      .order("created_at",{ascending:false})
+      .limit(500);
+    if(error) throw error;
+    withdrawalAuditLogs = data || [];
+    renderWithdrawalAuditLogs(withdrawalAuditLogs);
+  }catch(error){
+    console.error("Withdrawal audit log loading failed:",error);
+    withdrawalAuditLogs = [];
+    body.innerHTML = "";
+    empty.textContent = "Could not load audit history. Check the withdrawal_audit_logs SELECT policy and table permissions. " + (error?.message || "");
+    empty.classList.remove("hidden");
+  }
+}
+
+function renderWithdrawalAuditLogs(rows){
+  const body = document.getElementById("auditLogsBody");
+  const empty = document.getElementById("auditLogsEmpty");
+  if(!rows.length){
+    body.innerHTML = "";
+    empty.textContent = "No withdrawal audit records found.";
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  body.innerHTML = rows.map(log => {
+    const details = log.details && typeof log.details === "object"
+      ? JSON.stringify(log.details, null, 2)
+      : String(log.details || "");
+    const combined = [log.admin_note || "", details].filter(Boolean).join("\n");
+    return `
+      <tr>
+        <td>${escapeHtml(formatDate(log.created_at))}</td>
+        <td><span class="auditId">#${escapeHtml(log.withdrawal_id ?? "—")}</span></td>
+        <td><span class="auditAction">${escapeHtml(String(log.action || "—").replaceAll("_"," "))}</span></td>
+        <td>${log.previous_status ? statusBadge(log.previous_status) : "—"}</td>
+        <td>${log.new_status ? statusBadge(log.new_status) : "—"}</td>
+        <td><span class="auditId">${escapeHtml(log.actor_id || "System / unknown")}</span></td>
+        <td><div class="auditDetails">${escapeHtml(combined || "No additional details")}</div></td>
+      </tr>`;
+  }).join("");
+}
+
+function filterAuditLogs(){
+  const query = document.getElementById("auditSearch").value.trim().toLowerCase();
+  if(!query){ renderWithdrawalAuditLogs(withdrawalAuditLogs); return; }
+  const filtered = withdrawalAuditLogs.filter(log => {
+    const haystack = [
+      log.withdrawal_id, log.actor_id, log.action, log.previous_status,
+      log.new_status, log.admin_note, JSON.stringify(log.details || {})
+    ].join(" ").toLowerCase();
+    return haystack.includes(query);
+  });
+  renderWithdrawalAuditLogs(filtered);
+}
+
+/* ============================
    WALLETS
 ============================ */
 
@@ -3629,6 +3730,10 @@ function showTab(name,button){
 
   if(name === "withdrawals"){
     loadWithdrawals();
+  }
+
+  if(name === "audit"){
+    loadWithdrawalAuditLogs();
   }
 
   if(name === "wallets"){
