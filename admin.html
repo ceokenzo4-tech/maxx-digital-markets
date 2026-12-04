@@ -814,6 +814,14 @@ td{color:#e5edf5}
   .tradeGrid{grid-template-columns:1fr}
   .proofMeta{grid-template-columns:1fr}
 }
+
+/* MANUAL PAYOUT ADDITIONS */
+.payoutMeta{margin-top:9px;padding:10px;background:#06111f;border:1px solid #17304a;border-radius:10px;font-size:11px;line-height:1.7}
+.payoutMeta strong{color:#8fa5bc}
+.payoutAction{margin-top:8px}
+.field small{display:block;color:#8fa5bc;font-size:11px;line-height:1.5;margin-top:6px}
+.payoutNotice{background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.28);color:#ffd999;padding:12px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:16px}
+
 </style>
 </head>
 
@@ -997,7 +1005,7 @@ No deposit requests found.
 <div class="panelHeader">
 <div>
 <h3>Withdrawal Requests</h3>
-<p>Review complete bank and cryptocurrency withdrawal details submitted by clients.</p>
+<p>Review client destinations, approve or reject requests, then record actual manual bank or crypto payouts with a reference and private evidence.</p>
 </div>
 
 <button class="btn btnPrimary btnSmall" onclick="loadWithdrawals()">
@@ -1011,8 +1019,8 @@ Refresh
 <thead>
 <tr>
 <th>Client</th>
-<th>Amount</th>
-<th>Currency</th>
+<th>Requested Amount</th>
+<th>Account Currency</th>
 <th>Method / Destination Details</th>
 <th>Status</th>
 <th>Submitted</th>
@@ -1313,6 +1321,45 @@ Save Wallet
 </div>
 
 </div>
+</div>
+
+
+<!-- MANUAL PAYOUT RECORDING MODAL -->
+<div id="payoutModal" class="modal hidden">
+  <div class="modalCard">
+    <div class="modalTop">
+      <div>
+        <h3>Record Manual Withdrawal Payment</h3>
+        <div id="payoutSubtitle" style="color:#8fa5bc;font-size:12px;margin-top:4px;">Record an externally completed bank or crypto payout.</div>
+      </div>
+      <button class="close" type="button" onclick="closePayoutModal()">×</button>
+    </div>
+    <div class="payoutNotice">
+      Only use this form after the transfer has actually been sent and independently verified. Saving this form marks the withdrawal as completed and records the evidence. Never enter a made-up reference or upload a draft receipt.
+    </div>
+    <input type="hidden" id="payoutWithdrawalId">
+    <div class="field">
+      <label>Payment Method</label>
+      <select id="payoutMethod">
+        <option value="bank_transfer">Bank transfer</option>
+        <option value="crypto_transfer">Cryptocurrency transfer</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Actual Bank Reference / Blockchain Transaction Hash</label>
+      <input id="payoutReference" type="text" maxlength="250" placeholder="Enter the real transfer reference or transaction hash" autocomplete="off">
+      <small>For crypto, use the transaction hash from the relevant blockchain explorer. For bank payments, use the bank's actual transaction reference.</small>
+    </div>
+    <div class="field">
+      <label>Payment Evidence (required)</label>
+      <input id="payoutEvidence" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+      <small>Private evidence storage. PNG, JPG, WEBP or PDF; maximum 5 MB.</small>
+    </div>
+    <div class="modalActions">
+      <button class="btn" type="button" onclick="closePayoutModal()">Cancel</button>
+      <button class="btn btnGreen" type="button" id="savePayoutBtn" onclick="saveManualPayout()">Confirm Payment Recorded</button>
+    </div>
+  </div>
 </div>
 
 <!-- PAYMENT PROOF MODAL -->
@@ -2923,6 +2970,13 @@ function renderWithdrawals(){
 
           <td>
             ${statusBadge(item.status)}
+            <div class="payoutMeta">
+              <div><strong>Payout:</strong> ${escapeHtml(item.payout_status || (String(item.status).toLowerCase()==="completed" ? "completed" : "not_started"))}</div>
+              ${item.payment_method ? `<div><strong>Method:</strong> ${escapeHtml(item.payment_method)}</div>` : ""}
+              ${item.transaction_reference ? `<div><strong>Reference:</strong> <span class="detailCode">${escapeHtml(item.transaction_reference)}</span></div>` : ""}
+              ${item.paid_at ? `<div><strong>Paid at:</strong> ${escapeHtml(formatDate(item.paid_at))}</div>` : ""}
+              ${item.payment_evidence_path ? `<div><strong>Evidence:</strong> securely stored</div>` : ""}
+            </div>
           </td>
 
           <td>
@@ -2930,54 +2984,29 @@ function renderWithdrawals(){
           </td>
 
           <td>
-
-          ${
-            String(item.status || "pending").toLowerCase() === "pending"
-              ? `
-                <div style="display:flex;gap:7px;flex-wrap:wrap;">
-
-                  <button
-                    class="btn btnGreen btnSmall"
-                    data-id="${escapeHtml(id)}"
-                    onclick="updateWithdrawal(this.dataset.id,'approved')">
-                    Approve
-                  </button>
-
-                  <button
-                    class="btn btnRed btnSmall"
-                    data-id="${escapeHtml(id)}"
-                    onclick="updateWithdrawal(this.dataset.id,'rejected')">
-                    Reject
-                  </button>
-
-                </div>
-              `
-              : `
-                <div style="color:#8fa5bc;font-size:12px;">
-                  Processed
-                </div>
-
-                ${
-                  item.processed_at
-                    ? `
-                      <div
-                        style="
-                          color:#62778d;
-                          font-size:10px;
-                          margin-top:5px;
-                        ">
-
-                        ${escapeHtml(
-                          formatDate(item.processed_at)
-                        )}
-
-                      </div>
-                    `
-                    : ""
-                }
-              `
-          }
-
+            ${
+              String(item.status || "pending").toLowerCase() === "pending"
+                ? `
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button class="btn btnGreen btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'approved')">Approve</button>
+                    <button class="btn btnRed btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'rejected')">Reject</button>
+                  </div>
+                `
+                : ""
+            }
+            ${
+              ["approved","processing"].includes(String(item.status || "").toLowerCase()) && item.payout_status !== "completed"
+                ? `<button class="btn btnPrimary btnSmall payoutAction" type="button" data-id="${escapeHtml(id)}" onclick="openPayoutModal(this.dataset.id)">Record Manual Payout</button>`
+                : ""
+            }
+            ${
+              String(item.status || "").toLowerCase() === "completed"
+                ? `<div style="color:#59e4a9;font-size:12px;font-weight:700;">Payment recorded</div>`
+                : ""
+            }
+            ${
+              item.processed_at ? `<div style="color:#62778d;font-size:10px;margin-top:5px;">${escapeHtml(formatDate(item.processed_at))}</div>` : ""
+            }
           </td>
 
         </tr>
@@ -3088,6 +3117,99 @@ async function updateWithdrawal(id,status){
 
   }
 }
+
+
+/* ============================
+   MANUAL BANK / CRYPTO PAYOUT
+   Requires the additive SQL migration:
+   admin_record_manual_withdrawal_payment(bigint,text,text,text)
+============================ */
+
+function openPayoutModal(id){
+  const item = withdrawals.find(row => String(row.id) === String(id));
+  if(!item){ alert("Withdrawal request could not be found."); return; }
+  const status = String(item.status || "").toLowerCase();
+  if(!["approved","processing"].includes(status)){
+    alert("Only approved or processing withdrawals can be marked as paid.");
+    return;
+  }
+  if(item.payout_status === "completed" || item.paid_at){
+    alert("A payment has already been recorded for this withdrawal.");
+    return;
+  }
+  document.getElementById("payoutWithdrawalId").value = item.id;
+  document.getElementById("payoutMethod").value =
+    String(item.method || item.withdrawal_type || "").toLowerCase().includes("bank") ||
+    item.bank_name || item.account_number ? "bank_transfer" : "crypto_transfer";
+  document.getElementById("payoutReference").value = "";
+  document.getElementById("payoutEvidence").value = "";
+  document.getElementById("payoutSubtitle").textContent =
+    "Withdrawal #" + item.id + " • " + money(item.amount, "USD") + " account debit";
+  document.getElementById("payoutModal").classList.remove("hidden");
+}
+
+function closePayoutModal(){
+  document.getElementById("payoutModal").classList.add("hidden");
+}
+
+async function saveManualPayout(){
+  const button = document.getElementById("savePayoutBtn");
+  const id = document.getElementById("payoutWithdrawalId").value;
+  const method = document.getElementById("payoutMethod").value;
+  const reference = document.getElementById("payoutReference").value.trim();
+  const file = document.getElementById("payoutEvidence").files[0];
+
+  if(!id){ alert("Missing withdrawal request ID."); return; }
+  if(!["bank_transfer","crypto_transfer"].includes(method)){ alert("Choose a valid payment method."); return; }
+  if(!reference){ alert("Enter the actual bank reference or blockchain transaction hash."); return; }
+  if(!file){ alert("Upload the actual payment evidence."); return; }
+  const allowed = ["image/png","image/jpeg","image/webp","application/pdf"];
+  if(!allowed.includes(file.type)){ alert("Evidence must be PNG, JPG, WEBP or PDF."); return; }
+  if(file.size > 5 * 1024 * 1024){ alert("Evidence file must be 5 MB or smaller."); return; }
+
+  const item = withdrawals.find(row => String(row.id) === String(id));
+  if(!item || !["approved","processing"].includes(String(item.status || "").toLowerCase())){
+    alert("This withdrawal is no longer eligible for payout recording. Refresh the list.");
+    return;
+  }
+  if(!confirm("Confirm that the bank transfer or crypto transaction has already been sent and verified?\n\nThis action will mark withdrawal #" + id + " as completed.")) return;
+
+  button.disabled = true;
+  button.textContent = "Uploading evidence...";
+
+  try{
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
+    const path = String(id) + "/" + Date.now() + "_" + safeName;
+    const upload = await db.storage.from("withdrawal-evidence").upload(path, file, {
+      cacheControl:"3600", upsert:false, contentType:file.type
+    });
+    if(upload.error) throw upload.error;
+
+    button.textContent = "Recording payment...";
+    const result = await db.rpc("admin_record_manual_withdrawal_payment", {
+      p_withdrawal_id:Number(id),
+      p_payment_method:method,
+      p_transaction_reference:reference,
+      p_evidence_path:path
+    });
+    if(result.error) throw result.error;
+
+    closePayoutModal();
+    alert("Manual payout evidence recorded. The withdrawal is now marked completed.");
+    await Promise.all([loadWithdrawals(),loadClients()]);
+  }catch(error){
+    console.error("Manual payout recording failed:",error);
+    alert("Could not record the payout.\n\n" + (error?.message || "Unknown database error.") +
+      "\n\nIf evidence uploaded but the database step failed, the file may remain in private storage; check it before retrying.");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Confirm Payment Recorded";
+  }
+}
+
+document.getElementById("payoutModal").addEventListener("click",function(event){
+  if(event.target === this) closePayoutModal();
+});
 
 /* ============================
    WALLETS
