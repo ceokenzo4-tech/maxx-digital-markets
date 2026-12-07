@@ -172,6 +172,10 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 @media(max-width:650px){.withdrawal-heading{padding:22px 18px;border-radius:15px}.withdrawal-heading-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:26px}.withdrawal-heading-copy h1{font-size:30px}.withdrawal-heading-copy p{font-size:12px}.withdrawal-steps{grid-template-columns:1fr;gap:8px}.withdrawal-step{padding:13px}.withdrawal-step p{font-size:11px}.withdrawal-history-link{align-items:flex-start;flex-direction:column;padding:16px 2px}}
 @media(max-width:520px){.withdrawal-review-dialog{padding:20px 16px;border-radius:15px}.withdrawal-review-top h2{font-size:20px}.withdrawal-review-row{padding:11px;font-size:11px}.withdrawal-review-actions{display:grid;grid-template-columns:1fr 1fr}.withdrawal-review-actions .btn{min-width:0}}
 
+/* Main dashboard enhancements */
+.dashboard-refresh-button{min-height:40px;padding:0 13px;border:1px solid rgba(130,194,255,.25);border-radius:8px;background:rgba(8,27,45,.82);color:#c8def4;font-size:11px;font-weight:800}.dashboard-refresh-button:disabled{opacity:.6;cursor:wait}.dashboard-updated{align-self:center;color:#92a8c0;font-size:10px}.dashboard-performance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-1px 0 12px}.dashboard-performance-card{min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(140deg,rgba(12,29,48,.92),rgba(6,20,33,.9))}.dashboard-performance-card span{display:block;color:#8095ae;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}.dashboard-performance-card strong{display:block;font-size:18px;overflow-wrap:anywhere}.dashboard-performance-card small{display:block;color:#7188a3;font-size:9px;margin-top:5px}
+@media(max-width:650px){.dashboard-performance{grid-template-columns:1fr 1fr}.dashboard-performance-card:last-child{grid-column:1/-1}.dashboard-updated{display:none}.dashboard-refresh-button{padding:0 10px}}
+
 /* Refined dashboard styling */
 :root{--bg:#07111f;--panel:#0c1a2b;--panel2:#102238;--border:rgba(148,177,211,.15);--text:#f4f7fc;--muted:#94a6bc;--blue:#438dff;--cyan:#55c8e8;--green:#48d79a;--red:#ff727d;--orange:#ffbd66}
 html{background:var(--bg)}
@@ -208,6 +212,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .table-wrap{border-radius:11px;border-color:var(--border)}
 th{color:#9eb2c9}
 .footer{color:#71859d}
+/* Portfolio dashboard visual refresh */
+#page-dashboard .dashboard-hero{display:flex;align-items:stretch;gap:30px;min-height:255px;padding:clamp(26px,4vw,46px);background:radial-gradient(ellipse at 88% 8%,rgba(43,160,230,.22),transparent 31%),linear-gradient(115deg,rgba(4,16,30,.98),rgba(8,31,53,.9)),url("assets/dashboard-trading-bg.png") center/cover no-repeat;box-shadow:0 22px 55px rgba(0,0,0,.22)}
+#page-dashboard .dashboard-hero::after{right:22%;top:0;width:35%;height:100%;opacity:.38;background:linear-gradient(135deg,transparent 27%,rgba(0,174,255,.08) 48%,rgba(0,174,255,.19) 49%,transparent 51%)}
+#page-dashboard .dashboard-hero .welcome-content{display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0}
+#page-dashboard .dashboard-live-label{display:inline-flex;align-items:center;gap:9px;width:max-content;margin-bottom:17px;color:#8bdcf3;font-size:10px;font-weight:900;letter-spacing:1.8px}
+#page-dashboard .dashboard-live-label .status-dot,#page-dashboard .dashboard-live-chip .status-dot{width:7px;height:7px;flex:0 0 7px}
+#page-dashboard .dashboard-hero .welcome-title{font-size:clamp(34px,4.5vw,55px);line-height:1.04}
+#page-dashboard .dashboard-hero-copy{max-width:490px;margin-top:13px;color:#9aadc2;font-size:13px;line-height:1.6}
+#page-dashboard .dashboard-hero-side{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:min(40%,420px);padding:19px 0 19px 25px;border-left:1px solid rgba(151,196,233,.17)}
+#page-dashboard .dashboard-hero-balance-label{color:#94abc3;font-size:10px;font-weight:900;letter-spacing:1.6px}
+#page-dashboard .dashboard-hero-balance{margin-top:8px;color:white;font-size:clamp(30px,3.6vw,43px);font-weight:900;letter-spacing:-1.5px;overflow-wrap:anywhere}
+#page-dashboard .dashboard-hero-currency{margin-top:4px;color:#8298b0;font-size:11px}
+#page-dashboard .pro-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
+#page-dashboard .dashboard-updated{flex-basis:100%;text-align:right;margin-top:1px}
+#page-dashboard .dashboard-refresh-button{min-height:44px}
+#page-dashboard .dashboard-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:27px 1px 13px}
+#page-dashboard .dashboard-section-heading .eyebrow{margin-bottom:5px;font-size:9px}
+#page-dashboard .dashboard-section-heading h2{font-size:20px;letter-spacing:-.45px;margin-bottom:4px}
+#page-dashboard .dashboard-section-heading p{color:var(--muted);font-size:11px;line-height:1.5}
+#page-dashboard .dashboard-live-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(70,215,154,.16);border-radius:20px;background:rgba(43,221,136,.06);color:#9ddcbe;font-size:9px;font-weight:800;white-space:nowrap}
+#page-dashboard .market-ticker{min-height:75px;margin-bottom:9px;border-radius:12px}
+#page-dashboard .market-selectors{gap:9px;margin-bottom:15px}
+#page-dashboard .market-select-button{min-height:62px;padding:12px 14px;border-radius:11px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#page-dashboard .market-select-button:hover{transform:translateY(-2px)}
+#page-dashboard .account-overview-heading{margin-top:28px}
+#page-dashboard .professional-account-grid{gap:11px;margin-bottom:11px}
+#page-dashboard .professional-account-card{position:relative;min-height:120px;overflow:hidden;border-radius:13px;transition:transform .18s ease,border-color .18s ease}
+#page-dashboard .professional-account-card::after{position:absolute;content:"";right:-22px;bottom:-38px;width:110px;height:110px;border:1px solid rgba(110,174,240,.07);border-radius:50%;box-shadow:0 0 0 15px rgba(110,174,240,.025),0 0 0 31px rgba(110,174,240,.018)}
+#page-dashboard .professional-account-card:hover{transform:translateY(-2px);border-color:rgba(103,169,247,.32)}
+#page-dashboard .dashboard-performance-card{border-radius:12px;padding:16px 18px}
+#page-dashboard .trading-terminal-grid{gap:12px;margin-top:15px}
+#page-dashboard .terminal-panel{border-radius:14px}
+#page-dashboard .terminal-header{min-height:66px}
+#page-dashboard .professional-chart-shell{height:490px}
+#page-dashboard .recent-trades-panel{margin-top:13px;border-radius:14px}
+#page-dashboard .dashboard-quick-actions{gap:11px;margin-top:14px}
+#page-dashboard .quick-action{min-height:88px;padding:15px;border-radius:12px;transition:transform .18s ease,border-color .18s ease}
+#page-dashboard .quick-action:hover{transform:translateY(-2px);border-color:rgba(103,169,247,.35)}
+@media(max-width:900px){#page-dashboard .dashboard-hero-side{min-width:34%}#page-dashboard .pro-header-actions{justify-content:flex-start}#page-dashboard .dashboard-updated{text-align:left}}
+@media(max-width:650px){#page-dashboard .dashboard-hero{display:flex;flex-direction:column;gap:20px;min-height:0;padding:24px 19px}#page-dashboard .dashboard-hero .welcome-title{font-size:34px}#page-dashboard .dashboard-hero-side{align-items:flex-start;min-width:0;padding:17px 0 0;border-left:0;border-top:1px solid rgba(151,196,233,.17)}#page-dashboard .dashboard-hero-balance{font-size:31px}#page-dashboard .pro-header-actions{width:100%;justify-content:flex-start;margin-top:15px}#page-dashboard .pro-deposit-button,#page-dashboard .pro-withdraw-button{flex:1;min-width:0;padding:0 11px}#page-dashboard .dashboard-refresh-button{flex:0 0 auto}#page-dashboard .dashboard-section-heading{align-items:flex-start;margin-top:23px}#page-dashboard .dashboard-section-heading h2{font-size:18px}#page-dashboard .professional-chart-shell{height:420px}#page-dashboard .dashboard-quick-actions{grid-template-columns:1fr}}
+@media(max-width:420px){#page-dashboard .dashboard-live-chip{font-size:8px;padding:7px}#page-dashboard .dashboard-hero .welcome-title{font-size:30px}#page-dashboard .professional-chart-shell{height:385px}}
 @media(max-width:900px){.layout{display:block}.sidebar{background:#091727;backdrop-filter:blur(16px)}}
 @media(max-width:650px){.topbar{height:64px}.main{padding:16px 13px 35px}.pro-dashboard-header{min-height:225px;padding:23px 19px;border-radius:16px}.pro-dashboard-header .welcome-title{font-size:34px}.section-card{padding:18px 15px}.professional-account-card{min-height:98px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -244,19 +289,23 @@ th{color:#9eb2c9}
 <main class="main">
 
 <section id="page-dashboard" class="dashboard-page active">
-<div class="pro-dashboard-header">
+<div class="pro-dashboard-header dashboard-hero">
 <div class="welcome-content">
-<div class="eyebrow">LIVE TRADING ACCOUNT</div>
+<div class="dashboard-live-label"><span class="status-dot"></span> LIVE TRADING ACCOUNT</div>
 <h1 class="welcome-title">Welcome back,<br><span id="welcomeName">User</span></h1>
+<p class="dashboard-hero-copy">Your account at a glance. Track your balance, follow the markets, and manage your next move.</p>
 </div>
-<div class="pro-header-actions">
+<div class="dashboard-hero-side"><div class="dashboard-hero-balance-label">ACCOUNT BALANCE</div><div class="dashboard-hero-balance" id="dashboardHeroBalance">$0.00</div><div class="dashboard-hero-currency">Current account value</div><div class="pro-header-actions">
 <button class="pro-deposit-button" onclick="showPage('deposit')">↓ Deposit</button>
 <button class="pro-withdraw-button" onclick="showPage('withdraw')">↑ Withdraw</button>
+<button class="dashboard-refresh-button" id="dashboardRefreshButton" type="button" onclick="refreshDashboard()">⟳ Refresh</button>
+<span class="dashboard-updated" id="dashboardUpdated" aria-live="polite">Account data loaded securely</span>
+</div>
 </div>
 </div>
 
-<div class="section-title" style="margin:0 0 9px">
-<div><h2>Live Market Quotes</h2></div>
+<div class="dashboard-section-heading">
+<div><div class="eyebrow">MARKETS</div><h2>Live market quotes</h2><p>Follow key markets and open a chart for more detail.</p></div><span class="dashboard-live-chip"><span class="status-dot"></span> Market feed</span>
 </div>
 <div class="market-ticker">
 <div class="tradingview-widget-container">
@@ -288,10 +337,19 @@ th{color:#9eb2c9}
 <button type="button" class="market-select-button" data-symbol="FX:GBPUSD" data-name="GBP/USD" data-description="Pound / U.S. Dollar" data-icon="🇬🇧" data-color="#6a55b5"><strong>🇬🇧 GBP/USD</strong><span>Pound / U.S. Dollar</span></button>
 </div>
 
+<div class="dashboard-section-heading account-overview-heading">
+<div><div class="eyebrow">YOUR ACCOUNT</div><h2>Portfolio overview</h2><p>Performance based on activity recorded in your account.</p></div>
+</div>
 <div class="professional-account-grid">
 <div class="professional-account-card"><div class="metric-icon">◫</div><div><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="accountBalance">$0.00</div><div class="metric-small">Available account balance</div></div></div>
 <div class="professional-account-card"><div class="metric-icon green-icon">↗</div><div><div class="metric-label">TOTAL PROFIT</div><div class="metric-value profit-positive" id="totalProfit">$0.00</div><div class="metric-small">Trading performance</div></div></div>
 <div class="professional-account-card"><div class="metric-icon blue-icon">⇄</div><div><div class="metric-label">TOTAL TRADES</div><div class="metric-value" id="totalTrades">0</div><div class="metric-small">Recorded trades</div></div></div>
+</div>
+
+<div class="dashboard-performance" aria-label="Trading performance insights">
+<div class="dashboard-performance-card"><span>Win rate</span><strong id="dashboardWinRate">—</strong><small>Closed trades with positive results</small></div>
+<div class="dashboard-performance-card"><span>Profitable trades</span><strong id="dashboardWinningTrades">—</strong><small id="dashboardClosedTrades">Closed trades: —</small></div>
+<div class="dashboard-performance-card"><span>Average result</span><strong id="dashboardAverageResult">—</strong><small>Average per closed trade</small></div>
 </div>
 
 <div class="trading-terminal-grid">
@@ -653,6 +711,7 @@ async function secureDashboard(){
   loadUserInformation(currentUser);
   await loadAccountData();
   await loadTrades();
+  document.getElementById("dashboardUpdated").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
   document.getElementById("loadingScreen").style.display="none";
   document.getElementById("app").style.display="block";
  }catch(error){console.error("Dashboard authentication error:",error);window.location.replace("login.html")}
@@ -679,6 +738,7 @@ async function loadAccountData(){
   const balance=Number(data?.balance||0),profit=Number(data?.total_profit||0);
   accountCurrency=data?.currency||"USD";
   document.getElementById("accountBalance").textContent=formatMoney(balance,accountCurrency);
+  const dashboardHeroBalance=document.getElementById("dashboardHeroBalance");if(dashboardHeroBalance)dashboardHeroBalance.textContent=formatMoney(balance,accountCurrency);
   const withdrawalBalance=document.getElementById("withdrawalBalance");if(withdrawalBalance)withdrawalBalance.textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalBalance").textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalCurrency").textContent=accountCurrency;
@@ -842,6 +902,14 @@ function tradeRow(trade){
  const status=trade.status||"closed";
  return `<tr><td class="market-name">${escapeHtml(market)}</td><td><span class="trade-type ${escapeHtml(type)}">${escapeHtml(type.toUpperCase())}</span></td><td>${escapeHtml(volume)}</td><td class="trade-result ${profit<0?"profit-negative":"profit-positive"}">${escapeHtml(formatTradeResult(profit))}</td><td>${statusBadge(status)}</td><td>${escapeHtml(formatDate(getTradeDate(trade)))}</td></tr>`;
 }
+function updateDashboardPerformance(trades){
+ const closed=(trades||[]).filter(trade=>["closed","complete","completed","settled"].includes(String(trade.status||"").toLowerCase())||Boolean(trade.closed_at)).map(trade=>Number(trade.profit_loss)).filter(Number.isFinite);
+ const winners=closed.filter(result=>result>0).length,total=closed.length,winRate=total?(winners/total*100):null,average=total?closed.reduce((sum,result)=>sum+result,0)/total:null;
+ document.getElementById("dashboardWinRate").textContent=winRate===null?"—":winRate.toFixed(1)+"%";
+ document.getElementById("dashboardWinningTrades").textContent=total?String(winners):"—";
+ document.getElementById("dashboardClosedTrades").textContent="Closed trades: "+(total||"—");
+ const averageElement=document.getElementById("dashboardAverageResult");averageElement.textContent=average===null?"—":formatTradeResult(average);averageElement.classList.toggle("profit-negative",average<0);averageElement.classList.toggle("profit-positive",average>=0);
+}
 async function loadTrades(){
  if(!currentUser)return;
  const recentBody=document.getElementById("tradeHistoryBody"),fullBody=document.getElementById("fullTradeHistoryBody");
@@ -850,6 +918,7 @@ async function loadTrades(){
   const {data,error}=await supabaseClient.from("trades").select("*").eq("user_id",currentUser.id);
   if(error)throw error;
   const sorted=[...(data||[])].sort((a,b)=>new Date(getTradeDate(b)||0)-new Date(getTradeDate(a)||0));
+  updateDashboardPerformance(sorted);
   document.getElementById("totalTrades").textContent=sorted.length;
   document.getElementById("terminalTrades").textContent=sorted.length;
   if(!sorted.length){recentBody.innerHTML="";fullBody.innerHTML="";recentEmpty.classList.remove("hidden");fullEmpty.classList.remove("hidden");return}
@@ -857,6 +926,12 @@ async function loadTrades(){
   recentBody.innerHTML=sorted.slice(0,5).map(tradeRow).join("");
   fullBody.innerHTML=sorted.map(tradeRow).join("");
  }catch(error){console.error("Trades error:",error)}
+}
+async function refreshDashboard(){
+ const button=document.getElementById("dashboardRefreshButton"),label=document.getElementById("dashboardUpdated");
+ if(button.disabled)return;button.disabled=true;button.textContent="Refreshing…";label.textContent="Updating account data…";
+ try{await Promise.all([loadAccountData(),loadTrades()]);label.textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+ finally{button.disabled=false;button.textContent="⟳ Refresh"}
 }
 async function loadDepositWallets(){
  const loading=document.getElementById("walletLoading"),grid=document.getElementById("walletGrid");
