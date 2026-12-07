@@ -163,6 +163,13 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 @media(max-width:650px){.topbar{height:64px;padding:0 13px}.logo{width:34px;height:34px}.brand{gap:8px}.brand-name{font-size:12px;white-space:nowrap}.user-circle{display:none}.menu-button{font-size:27px}.sidebar{top:64px;max-height:calc(100vh - 64px)}.main{padding:14px 12px 35px;overflow:hidden}.pro-dashboard-header{display:block;min-height:220px;padding:22px 18px;border-radius:15px;background:linear-gradient(90deg,rgba(3,17,29,.98),rgba(3,17,29,.70)),url("assets/dashboard-trading-bg.png") center/cover no-repeat}.pro-dashboard-header .eyebrow{font-size:10px;letter-spacing:2px;margin-bottom:11px}.pro-dashboard-header .welcome-title{font-size:34px;max-width:80%}.pro-header-actions{width:100%;display:flex;gap:9px;margin-top:24px}.pro-deposit-button,.pro-withdraw-button{flex:1;min-width:0}.market-selectors{display:flex;overflow-x:auto;scrollbar-width:none}.market-select-button{flex:0 0 125px}.professional-account-grid{grid-template-columns:1fr 1fr}.professional-account-card:last-child{grid-column:1/-1}.professional-chart-shell{height:430px}.dashboard-quick-actions,.action-grid,.wallet-grid,.profile-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.method-tabs{flex-direction:column}.wallet-actions{grid-template-columns:1fr}.section-card{padding:17px 14px}.page-header h1{font-size:26px}}
 @media(max-width:420px){.main{padding:12px 10px 32px}.brand-name{font-size:11px}.pro-dashboard-header{min-height:210px;padding:20px 16px}.pro-dashboard-header .welcome-title{font-size:30px;max-width:82%}.professional-account-grid{grid-template-columns:1fr}.professional-account-card:last-child{grid-column:auto}.professional-chart-shell{height:400px}.metric-value{font-size:20px}}
 
+
+/* Withdrawal flow */
+.withdrawal-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,34px);margin-bottom:15px;border:1px solid rgba(99,168,255,.2);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(58,139,237,.18),transparent 38%),linear-gradient(135deg,#10243a,#0b192a 70%);}
+.withdrawal-heading-copy h1{font-size:clamp(30px,4vw,40px);letter-spacing:-1.1px;margin:0 0 9px}.withdrawal-heading-copy p{max-width:620px;color:var(--muted);line-height:1.65;font-size:14px}.withdrawal-heading-mark{display:grid;place-items:center;width:62px;height:62px;flex:0 0 62px;border:1px solid rgba(111,183,255,.25);border-radius:18px;background:rgba(69,144,255,.12);color:#83caff;font-size:32px}
+.withdrawal-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}.withdrawal-step{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:13px;background:rgba(12,26,43,.82)}.withdrawal-step-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(68,143,255,.14);color:#82c2ff;font-size:11px;font-weight:900;letter-spacing:.5px}.withdrawal-step strong{display:block;margin:2px 0 5px;font-size:12px}.withdrawal-step p{color:var(--muted);font-size:11px;line-height:1.5}.withdrawal-security-note{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px;padding:15px 17px;border:1px solid rgba(255,189,102,.2);border-radius:12px;background:rgba(255,189,102,.055)}.withdrawal-security-icon{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:rgba(255,189,102,.13);color:#ffca7d;font-weight:900}.withdrawal-security-note p{color:#b6c3d3;font-size:12px;line-height:1.6}.withdrawal-security-note strong{color:#f3d39e}.withdrawal-form-card{padding:clamp(18px,2.5vw,26px)}.withdrawal-form-intro{margin-bottom:19px}.withdrawal-form-intro h2{font-size:20px;letter-spacing:-.4px;margin-bottom:6px}.withdrawal-form-intro p{color:var(--muted);font-size:12px;line-height:1.6}.withdrawal-form-intro .eyebrow{margin-bottom:7px}.withdrawal-form-card .method-tabs{padding:5px;border-radius:12px;background:rgba(4,14,25,.65);border:1px solid var(--border)}.withdrawal-form-card .method-tab{min-height:43px;border:1px solid transparent;background:transparent;border-radius:8px;color:#9caec3}.withdrawal-form-card .method-tab.active{color:white;border-color:rgba(85,160,255,.23);background:linear-gradient(100deg,rgba(67,141,255,.24),rgba(67,141,255,.11));box-shadow:0 3px 12px rgba(0,0,0,.15)}.withdrawal-form-card .field label{font-size:12px}.withdrawal-form-card .field input,.withdrawal-form-card .field select{min-height:49px}.withdrawal-form-card .form-note{padding:12px 14px;border-left:2px solid #4c9df4;border-radius:0 8px 8px 0;background:rgba(67,141,255,.065);font-size:12px}.withdrawal-form-card .btn-primary{min-height:47px;padding:0 21px}.withdrawal-history-link{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;color:var(--muted);font-size:12px}.withdrawal-history-link .btn{min-height:38px;border:1px solid var(--border);background:rgba(14,32,52,.8)}
+@media(max-width:650px){.withdrawal-heading{padding:22px 18px;border-radius:15px}.withdrawal-heading-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:26px}.withdrawal-heading-copy h1{font-size:30px}.withdrawal-heading-copy p{font-size:12px}.withdrawal-steps{grid-template-columns:1fr;gap:8px}.withdrawal-step{padding:13px}.withdrawal-step p{font-size:11px}.withdrawal-history-link{align-items:flex-start;flex-direction:column;padding:16px 2px}}
+
 /* Refined dashboard styling */
 :root{--bg:#07111f;--panel:#0c1a2b;--panel2:#102238;--border:rgba(148,177,211,.15);--text:#f4f7fc;--muted:#94a6bc;--blue:#438dff;--cyan:#55c8e8;--green:#48d79a;--red:#ff727d;--orange:#ffbd66}
 html{background:var(--bg)}
@@ -429,16 +436,26 @@ th{color:#9eb2c9}
 </section>
 
 <section id="page-withdraw" class="dashboard-page">
-<div class="page-header"><div class="eyebrow">ACCOUNT WITHDRAWAL</div><h1>Withdraw</h1><p>Submit a cryptocurrency or bank-transfer withdrawal request.</p></div>
-<div class="section-card">
-<div class="method-tabs"><button class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">Crypto</button><button class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">Bank Transfer</button></div>
-<div id="cryptoWithdrawal"><form id="cryptoWithdrawalForm"><div class="form-grid">
+<div class="withdrawal-heading">
+  <div class="withdrawal-heading-copy"><div class="eyebrow">ACCOUNT WITHDRAWAL</div><h1>Withdraw funds</h1><p>Choose where you want your funds sent. Review every detail before you submit your request.</p></div>
+  <div class="withdrawal-heading-mark" aria-hidden="true">↗</div>
+</div>
+<div class="withdrawal-steps" aria-label="Withdrawal steps">
+  <article class="withdrawal-step"><span class="withdrawal-step-number">01</span><div><strong>Choose a method</strong><p>Crypto wallet or bank transfer</p></div></article>
+  <article class="withdrawal-step"><span class="withdrawal-step-number">02</span><div><strong>Check your details</strong><p>Confirm amount, destination and network</p></div></article>
+  <article class="withdrawal-step"><span class="withdrawal-step-number">03</span><div><strong>Track your request</strong><p>Check updates in your account history</p></div></article>
+</div>
+<div class="withdrawal-security-note"><span class="withdrawal-security-icon" aria-hidden="true">✓</span><p><strong>Take a moment to verify.</strong> Crypto transfers can’t usually be reversed once sent. Make sure the wallet address and network match before submitting.</p></div>
+<div class="section-card withdrawal-form-card">
+<div class="withdrawal-form-intro"><div><div class="eyebrow">PAYOUT DETAILS</div><h2>Where should we send your funds?</h2><p>Your request will appear in account history after submission.</p></div></div>
+<div class="method-tabs" role="tablist" aria-label="Withdrawal method"><button type="button" role="tab" aria-selected="true" class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">◈ &nbsp; Crypto</button><button type="button" role="tab" aria-selected="false" class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">▤ &nbsp; Bank transfer</button></div>
+<div id="cryptoWithdrawal" role="tabpanel" aria-labelledby="cryptoTabButton"><form id="cryptoWithdrawalForm"><div class="form-grid">
 <div class="field"><label>Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
 <div class="field"><label>Withdrawal Amount</label><input id="cryptoAmount" type="number" step="any" min="0.00000001" required></div>
 <div class="field"><label>Network</label><select id="cryptoNetwork"><option>Bitcoin</option><option>Ethereum</option><option>TRC20</option><option>BEP20</option></select></div>
 <div class="field"><label>Receiving Wallet Address</label><input id="cryptoDestination" required></div>
 </div><p class="form-note">Carefully verify the receiving wallet address and network.</p><button class="btn btn-primary" id="cryptoWithdrawBtn">Submit Crypto Withdrawal</button></form></div>
-<div id="bankWithdrawal" class="hidden"><form id="bankWithdrawalForm"><div class="form-grid">
+<div id="bankWithdrawal" class="hidden" role="tabpanel" aria-labelledby="bankTabButton"><form id="bankWithdrawalForm"><div class="form-grid">
 <div class="field"><label>Withdrawal Amount</label><input id="bankAmount" type="number" min=".01" step=".01" required></div>
 <div class="field"><label>Currency</label><select id="bankCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
 <div class="field"><label>Bank Name</label><input id="bankName" required></div>
@@ -448,6 +465,7 @@ th{color:#9eb2c9}
 <div class="field full"><label>Routing Number / SWIFT / BIC</label><input id="bankRouting"></div>
 </div><button class="btn btn-primary" id="bankWithdrawBtn">Submit Bank Withdrawal</button></form></div>
 </div>
+<div class="withdrawal-history-link"><span>Already submitted a withdrawal?</span><button type="button" class="btn" onclick="showPage('history')">View account history&nbsp; →</button></div>
 </section>
 
 <section id="page-history" class="dashboard-page">
@@ -936,8 +954,8 @@ function getWithdrawalErrorMessage(error) {
 }
 function showWithdrawalMethod(method){
   const crypto=document.getElementById("cryptoWithdrawal"),bank=document.getElementById("bankWithdrawal"),cryptoButton=document.getElementById("cryptoTabButton"),bankButton=document.getElementById("bankTabButton");
- if(method==="bank"){crypto.classList.add("hidden");bank.classList.remove("hidden");cryptoButton.classList.remove("active");bankButton.classList.add("active")}
- else{bank.classList.add("hidden");crypto.classList.remove("hidden");bankButton.classList.remove("active");cryptoButton.classList.add("active")}
+ if(method==="bank"){crypto.classList.add("hidden");bank.classList.remove("hidden");cryptoButton.classList.remove("active");bankButton.classList.add("active");cryptoButton.setAttribute("aria-selected","false");bankButton.setAttribute("aria-selected","true")}
+ else{bank.classList.add("hidden");crypto.classList.remove("hidden");bankButton.classList.remove("active");cryptoButton.classList.add("active");bankButton.setAttribute("aria-selected","false");cryptoButton.setAttribute("aria-selected","true")}
 }
 document.getElementById("cryptoWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
