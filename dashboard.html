@@ -176,6 +176,10 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 .dashboard-refresh-button{min-height:40px;padding:0 13px;border:1px solid rgba(130,194,255,.25);border-radius:8px;background:rgba(8,27,45,.82);color:#c8def4;font-size:11px;font-weight:800}.dashboard-refresh-button:disabled{opacity:.6;cursor:wait}.dashboard-updated{align-self:center;color:#92a8c0;font-size:10px}.dashboard-performance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-1px 0 12px}.dashboard-performance-card{min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(140deg,rgba(12,29,48,.92),rgba(6,20,33,.9))}.dashboard-performance-card span{display:block;color:#8095ae;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}.dashboard-performance-card strong{display:block;font-size:18px;overflow-wrap:anywhere}.dashboard-performance-card small{display:block;color:#7188a3;font-size:9px;margin-top:5px}
 @media(max-width:650px){.dashboard-performance{grid-template-columns:1fr 1fr}.dashboard-performance-card:last-child{grid-column:1/-1}.dashboard-updated{display:none}.dashboard-refresh-button{padding:0 10px}}
 
+/* Dashboard request tracking and trade controls */
+.dashboard-request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 15px}.dashboard-request-card{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 18px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(140deg,rgba(12,29,48,.92),rgba(6,20,33,.9))}.dashboard-request-label{color:#8fa4bc;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.dashboard-request-value{margin-top:7px;font-size:23px;font-weight:900}.dashboard-request-card p{color:#7188a3;font-size:10px;margin-top:4px}.dashboard-request-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(67,141,255,.12);color:#8ac6ff;font-size:18px}.dashboard-request-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;border:0;background:transparent;color:#79b8ff;font-size:10px;font-weight:800;padding:0}.trade-range-control{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--border);border-radius:9px;background:#071522}.trade-range-button{min-height:29px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:#91a5bb;font-size:9px;font-weight:800}.trade-range-button.active{color:white;background:#173b60}
+@media(max-width:650px){.dashboard-request-grid{grid-template-columns:1fr}.dashboard-request-card{padding:15px}.trade-range-button{padding:0 7px}}
+
 /* Refined dashboard styling */
 :root{--bg:#07111f;--panel:#0c1a2b;--panel2:#102238;--border:rgba(148,177,211,.15);--text:#f4f7fc;--muted:#94a6bc;--blue:#438dff;--cyan:#55c8e8;--green:#48d79a;--red:#ff727d;--orange:#ffbd66}
 html{background:var(--bg)}
@@ -352,6 +356,11 @@ th{color:#9eb2c9}
 <div class="dashboard-performance-card"><span>Average result</span><strong id="dashboardAverageResult">—</strong><small>Average per closed trade</small></div>
 </div>
 
+<div class="dashboard-request-grid" aria-label="Deposit and withdrawal request status">
+<article class="dashboard-request-card"><div><div class="dashboard-request-label">Deposits awaiting review</div><div class="dashboard-request-value" id="dashboardPendingDeposits">—</div><p id="dashboardDepositActivity">Loading deposit activity…</p><button class="dashboard-request-link" type="button" onclick="showPage('history')">View deposit history <span aria-hidden="true">→</span></button></div><div class="dashboard-request-icon" aria-hidden="true">↓</div></article>
+<article class="dashboard-request-card"><div><div class="dashboard-request-label">Withdrawals awaiting review</div><div class="dashboard-request-value" id="dashboardPendingWithdrawals">—</div><p id="dashboardWithdrawalActivity">Loading withdrawal activity…</p><button class="dashboard-request-link" type="button" onclick="showPage('history')">View withdrawal history <span aria-hidden="true">→</span></button></div><div class="dashboard-request-icon" aria-hidden="true">↑</div></article>
+</div>
+
 <div class="trading-terminal-grid">
 <div class="terminal-panel">
 <div class="terminal-header">
@@ -386,7 +395,7 @@ th{color:#9eb2c9}
 </div>
 
 <div class="terminal-panel recent-trades-panel">
-<div class="terminal-header"><div><div class="terminal-title">Recent Trades</div><div class="terminal-subtitle">Latest trading activity</div></div><button class="view-history-button" onclick="showPage('history')">VIEW ALL</button></div>
+<div class="terminal-header"><div><div class="terminal-title">Recent Trades</div><div class="terminal-subtitle" id="recentTradesSubtitle">Latest trading activity</div></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end"><div class="trade-range-control" role="group" aria-label="Filter recent trades by date"><button type="button" class="trade-range-button active" data-trade-range="all">All</button><button type="button" class="trade-range-button" data-trade-range="7">7D</button><button type="button" class="trade-range-button" data-trade-range="30">30D</button></div><button class="view-history-button" onclick="showPage('history')">VIEW ALL</button></div></div>
 <div class="table-wrap" style="border:0;border-radius:0">
 <table><thead><tr><th>Market</th><th>Type</th><th>Volume</th><th>Result</th><th>Status</th><th>Closed</th></tr></thead><tbody id="tradeHistoryBody"></tbody></table>
 <div id="tradeHistoryEmpty" class="empty hidden">No trades are available yet.</div>
@@ -586,6 +595,8 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHA
 
 let currentUser=null;
 let accountCurrency="USD";
+let dashboardTradeRows=[];
+let dashboardTradeRange="all";
 let activeDepositWallets=[];
 let selectedDepositWallet=null;
 let depositPreviewUrl=null;
@@ -711,6 +722,7 @@ async function secureDashboard(){
   loadUserInformation(currentUser);
   await loadAccountData();
   await loadTrades();
+  await loadDashboardRequests();
   document.getElementById("dashboardUpdated").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
   document.getElementById("loadingScreen").style.display="none";
   document.getElementById("app").style.display="block";
@@ -903,13 +915,23 @@ function tradeRow(trade){
  return `<tr><td class="market-name">${escapeHtml(market)}</td><td><span class="trade-type ${escapeHtml(type)}">${escapeHtml(type.toUpperCase())}</span></td><td>${escapeHtml(volume)}</td><td class="trade-result ${profit<0?"profit-negative":"profit-positive"}">${escapeHtml(formatTradeResult(profit))}</td><td>${statusBadge(status)}</td><td>${escapeHtml(formatDate(getTradeDate(trade)))}</td></tr>`;
 }
 function updateDashboardPerformance(trades){
- const closed=(trades||[]).filter(trade=>["closed","complete","completed","settled"].includes(String(trade.status||"").toLowerCase())||Boolean(trade.closed_at)).map(trade=>Number(trade.profit_loss)).filter(Number.isFinite);
+ const closed=(trades||[]).filter(trade=>(["closed","complete","completed","settled"].includes(String(trade.status||"").toLowerCase())||Boolean(trade.closed_at))&&trade.profit_loss!==null&&trade.profit_loss!==undefined&&trade.profit_loss!=="").map(trade=>Number(trade.profit_loss)).filter(Number.isFinite);
  const winners=closed.filter(result=>result>0).length,total=closed.length,winRate=total?(winners/total*100):null,average=total?closed.reduce((sum,result)=>sum+result,0)/total:null;
  document.getElementById("dashboardWinRate").textContent=winRate===null?"—":winRate.toFixed(1)+"%";
  document.getElementById("dashboardWinningTrades").textContent=total?String(winners):"—";
  document.getElementById("dashboardClosedTrades").textContent="Closed trades: "+(total||"—");
  const averageElement=document.getElementById("dashboardAverageResult");averageElement.textContent=average===null?"—":formatTradeResult(average);averageElement.classList.toggle("profit-negative",average<0);averageElement.classList.toggle("profit-positive",average>=0);
 }
+function renderRecentTrades(){
+ const body=document.getElementById("tradeHistoryBody"),empty=document.getElementById("tradeHistoryEmpty"),subtitle=document.getElementById("recentTradesSubtitle");
+ const cutoff=dashboardTradeRange==="all"?null:Date.now()-Number(dashboardTradeRange)*24*60*60*1000;
+ const rows=dashboardTradeRows.filter(trade=>{if(!cutoff)return true;const timestamp=new Date(getTradeDate(trade)||0).getTime();return Number.isFinite(timestamp)&&timestamp>=cutoff}).slice(0,5);
+ document.querySelectorAll("[data-trade-range]").forEach(button=>{const active=button.dataset.tradeRange===dashboardTradeRange;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
+ subtitle.textContent=dashboardTradeRange==="all"?"Latest trading activity":"Latest activity · past "+dashboardTradeRange+" days";
+ if(!rows.length){body.innerHTML="";empty.textContent=dashboardTradeRange==="all"?"No trades are available yet.":"No trades found in this date range.";empty.classList.remove("hidden");return}
+ empty.classList.add("hidden");body.innerHTML=rows.map(tradeRow).join("");
+}
+document.querySelectorAll("[data-trade-range]").forEach(button=>button.addEventListener("click",()=>{dashboardTradeRange=button.dataset.tradeRange;renderRecentTrades()}));
 async function loadTrades(){
  if(!currentUser)return;
  const recentBody=document.getElementById("tradeHistoryBody"),fullBody=document.getElementById("fullTradeHistoryBody");
@@ -918,19 +940,36 @@ async function loadTrades(){
   const {data,error}=await supabaseClient.from("trades").select("*").eq("user_id",currentUser.id);
   if(error)throw error;
   const sorted=[...(data||[])].sort((a,b)=>new Date(getTradeDate(b)||0)-new Date(getTradeDate(a)||0));
+  dashboardTradeRows=sorted;
   updateDashboardPerformance(sorted);
+  renderRecentTrades();
   document.getElementById("totalTrades").textContent=sorted.length;
   document.getElementById("terminalTrades").textContent=sorted.length;
-  if(!sorted.length){recentBody.innerHTML="";fullBody.innerHTML="";recentEmpty.classList.remove("hidden");fullEmpty.classList.remove("hidden");return}
-  recentEmpty.classList.add("hidden");fullEmpty.classList.add("hidden");
-  recentBody.innerHTML=sorted.slice(0,5).map(tradeRow).join("");
+  if(!sorted.length){fullBody.innerHTML="";fullEmpty.classList.remove("hidden");return}
+  fullEmpty.classList.add("hidden");
   fullBody.innerHTML=sorted.map(tradeRow).join("");
  }catch(error){console.error("Trades error:",error)}
+}
+async function loadDashboardRequests(){
+ if(!currentUser)return;
+ const deposits=document.getElementById("dashboardPendingDeposits"),withdrawals=document.getElementById("dashboardPendingWithdrawals");
+ try{
+  const [depositResult,withdrawalResult]=await Promise.all([
+   supabaseClient.from("deposit_requests").select("status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+   supabaseClient.from("withdrawal_requests").select("status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false})
+  ]);
+  if(depositResult.error)throw depositResult.error;if(withdrawalResult.error)throw withdrawalResult.error;
+  const depositRows=depositResult.data||[],withdrawalRows=withdrawalResult.data||[];
+  deposits.textContent=String(depositRows.filter(row=>String(row.status||"").toLowerCase()==="pending").length);
+  withdrawals.textContent=String(withdrawalRows.filter(row=>String(row.status||"").toLowerCase()==="pending").length);
+  document.getElementById("dashboardDepositActivity").textContent=depositRows.length?"Latest request "+formatDate(depositRows[0].created_at):"No deposit requests yet";
+  document.getElementById("dashboardWithdrawalActivity").textContent=withdrawalRows.length?"Latest request "+formatDate(withdrawalRows[0].created_at):"No withdrawal requests yet";
+ }catch(error){console.error("Dashboard request summary error:",error);deposits.textContent="—";withdrawals.textContent="—";document.getElementById("dashboardDepositActivity").textContent="Request status unavailable";document.getElementById("dashboardWithdrawalActivity").textContent="Request status unavailable"}
 }
 async function refreshDashboard(){
  const button=document.getElementById("dashboardRefreshButton"),label=document.getElementById("dashboardUpdated");
  if(button.disabled)return;button.disabled=true;button.textContent="Refreshing…";label.textContent="Updating account data…";
- try{await Promise.all([loadAccountData(),loadTrades()]);label.textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+ try{await Promise.all([loadAccountData(),loadTrades(),loadDashboardRequests()]);label.textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
  finally{button.disabled=false;button.textContent="⟳ Refresh"}
 }
 async function loadDepositWallets(){
@@ -1002,6 +1041,7 @@ document.getElementById("cryptoDepositForm").addEventListener("submit",async eve
   if(depositPreviewUrl){URL.revokeObjectURL(depositPreviewUrl);depositPreviewUrl=null}
   document.getElementById("proofPreview").classList.add("hidden");document.getElementById("proofPreviewImage").removeAttribute("src");document.getElementById("proofFileName").textContent="";
   await loadDepositHistory();
+  await loadDashboardRequests();
  }catch(error){
   console.error("Deposit submission error:",error);
   if(uploadedPath){try{await supabaseClient.storage.from("deposit-proofs").remove([uploadedPath])}catch(cleanupError){console.error("Deposit proof cleanup error:",cleanupError)}}
@@ -1077,7 +1117,7 @@ document.getElementById("confirmWithdrawalReview").addEventListener("click",asyn
   if(request.type==="crypto")result=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"crypto",withdrawal_type:"crypto",amount:request.amount,currency:request.currency,asset:request.currency,crypto_asset:request.currency,network:request.network,wallet_address:request.destination,status:"pending"});
   else result=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"bank",withdrawal_type:"bank_transfer",amount:request.amount,currency:request.currency,account_holder:request.accountHolder,bank_name:request.bankName,account_number:request.accountNumber,bank_country:request.country,routing_or_swift:request.routing||null,status:"pending"});
   if(result.error)throw result.error;
-  document.getElementById(request.type==="crypto"?"cryptoWithdrawalForm":"bankWithdrawalForm").reset();updateCryptoNetworks();closeWithdrawalReview();showWithdrawalMessage("Your "+(request.type==="crypto"?"crypto":"bank")+" withdrawal request has been submitted for review.","success");await loadWithdrawalHistory();
+  document.getElementById(request.type==="crypto"?"cryptoWithdrawalForm":"bankWithdrawalForm").reset();updateCryptoNetworks();closeWithdrawalReview();showWithdrawalMessage("Your "+(request.type==="crypto"?"crypto":"bank")+" withdrawal request has been submitted for review.","success");await loadWithdrawalHistory();await loadDashboardRequests();
  }catch(error){showWithdrawalMessage(getWithdrawalErrorMessage(error));closeWithdrawalReview()}
  finally{button.textContent="Submit request";button.disabled=true;}
 });
