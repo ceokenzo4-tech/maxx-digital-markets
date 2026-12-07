@@ -452,20 +452,22 @@ th{color:#9eb2c9}
 <div id="withdrawalMessage" class="message-box hidden" role="status" aria-live="polite"></div>
 <div class="method-tabs" role="tablist" aria-label="Withdrawal method"><button type="button" role="tab" aria-selected="true" class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">◈ &nbsp; Crypto</button><button type="button" role="tab" aria-selected="false" class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">▤ &nbsp; Bank transfer</button></div>
 <div id="cryptoWithdrawal" role="tabpanel" aria-labelledby="cryptoTabButton"><form id="cryptoWithdrawalForm"><div class="form-grid">
-<div class="field"><label>Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
-<div class="field"><label>Withdrawal Amount</label><input id="cryptoAmount" type="number" step="any" min="0.00000001" required></div>
-<div class="field"><label>Network</label><select id="cryptoNetwork"><option>Bitcoin</option><option>Ethereum</option><option>TRC20</option><option>BEP20</option></select></div>
-<div class="field"><label>Receiving Wallet Address</label><input id="cryptoDestination" required></div>
-</div><p class="form-note">Carefully verify the receiving wallet address and network.</p><button class="btn btn-primary" id="cryptoWithdrawBtn">Submit Crypto Withdrawal</button></form></div>
+<div class="field"><label for="cryptoCurrency">Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
+<div class="field"><label for="cryptoAmount">Withdrawal Amount</label><input id="cryptoAmount" type="number" step="any" min="0.00000001" inputmode="decimal" placeholder="0.00" required></div>
+<div class="field"><label for="cryptoNetwork">Network</label><select id="cryptoNetwork" required></select></div>
+<div class="field"><label for="cryptoDestination">Receiving Wallet Address</label><input id="cryptoDestination" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your wallet address" required></div>
+<div class="field full"><label for="cryptoDestinationConfirm">Confirm Wallet Address</label><input id="cryptoDestinationConfirm" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Re-enter the receiving address" required></div>
+</div><p class="form-note">Choose the network supported by your receiving wallet. The address and network must match. Any applicable network or processing fee will be confirmed during review.</p><button class="btn btn-primary" id="cryptoWithdrawBtn" type="submit">Review Crypto Withdrawal</button></form></div>
 <div id="bankWithdrawal" class="hidden" role="tabpanel" aria-labelledby="bankTabButton"><form id="bankWithdrawalForm"><div class="form-grid">
-<div class="field"><label>Withdrawal Amount</label><input id="bankAmount" type="number" min=".01" step=".01" required></div>
-<div class="field"><label>Currency</label><select id="bankCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
-<div class="field"><label>Bank Name</label><input id="bankName" required></div>
-<div class="field"><label>Account Holder Name</label><input id="bankAccountName" required></div>
-<div class="field"><label>Account Number</label><input id="bankAccountNumber" required></div>
-<div class="field"><label>Bank Country</label><input id="bankCountry" required></div>
-<div class="field full"><label>Routing Number / SWIFT / BIC</label><input id="bankRouting"></div>
-</div><button class="btn btn-primary" id="bankWithdrawBtn">Submit Bank Withdrawal</button></form></div>
+<div class="field"><label for="bankAmount">Withdrawal Amount</label><input id="bankAmount" type="number" min=".01" step=".01" inputmode="decimal" placeholder="0.00" required></div>
+<div class="field"><label for="bankCurrency">Payout Currency</label><select id="bankCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
+<div class="field"><label for="bankName">Bank Name</label><input id="bankName" autocomplete="organization" required></div>
+<div class="field"><label for="bankAccountName">Account Holder Name</label><input id="bankAccountName" autocomplete="name" required></div>
+<div class="field"><label for="bankAccountNumber">Account Number / IBAN</label><input id="bankAccountNumber" autocomplete="off" required></div>
+<div class="field"><label for="bankAccountNumberConfirm">Confirm Account Number / IBAN</label><input id="bankAccountNumberConfirm" autocomplete="off" required></div>
+<div class="field"><label for="bankCountry">Bank Country</label><input id="bankCountry" autocomplete="country-name" required></div>
+<div class="field"><label for="bankRouting">Routing Number / SWIFT / BIC</label><input id="bankRouting" autocomplete="off"></div>
+</div><p class="form-note">Enter the beneficiary details exactly as registered with your bank. Any transfer or intermediary bank fees will be confirmed during review.</p><button class="btn btn-primary" id="bankWithdrawBtn" type="submit">Review Bank Withdrawal</button></form></div>
 </div>
 <div class="withdrawal-history-link"><span>Already submitted a withdrawal?</span><button type="button" class="btn" onclick="showPage('history')">View account history&nbsp; →</button></div>
 </section>
@@ -959,15 +961,21 @@ function showWithdrawalMethod(method){
   const crypto=document.getElementById("cryptoWithdrawal"),bank=document.getElementById("bankWithdrawal"),cryptoButton=document.getElementById("cryptoTabButton"),bankButton=document.getElementById("bankTabButton");
  if(method==="bank"){crypto.classList.add("hidden");bank.classList.remove("hidden");cryptoButton.classList.remove("active");bankButton.classList.add("active");cryptoButton.setAttribute("aria-selected","false");bankButton.setAttribute("aria-selected","true")}
  else{bank.classList.add("hidden");crypto.classList.remove("hidden");bankButton.classList.remove("active");cryptoButton.classList.add("active");bankButton.setAttribute("aria-selected","false");cryptoButton.setAttribute("aria-selected","true")}
+ document.getElementById("withdrawalMessage").classList.add("hidden");
 }
 function showWithdrawalMessage(message,type="error"){
  const box=document.getElementById("withdrawalMessage");box.textContent=message;box.className="message-box "+type;box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+const cryptoNetworks={BTC:["Bitcoin"],ETH:["Ethereum"],USDT:["Ethereum","TRC20","BEP20"],USDC:["Ethereum","Solana","Polygon"]};
+function updateCryptoNetworks(){const asset=document.getElementById("cryptoCurrency").value,select=document.getElementById("cryptoNetwork"),previous=select.value;select.innerHTML=cryptoNetworks[asset].map(network=>`<option value="${escapeHtml(network)}">${escapeHtml(network)}</option>`).join("");if(cryptoNetworks[asset].includes(previous))select.value=previous;}
+document.getElementById("cryptoCurrency").addEventListener("change",updateCryptoNetworks);updateCryptoNetworks();
 document.getElementById("cryptoWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("cryptoAmount").value),currency=document.getElementById("cryptoCurrency").value,network=document.getElementById("cryptoNetwork").value,destination=document.getElementById("cryptoDestination").value.trim();
  if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
  if(!destination){showWithdrawalMessage("Enter your receiving wallet address.");return}
+ if(destination!==document.getElementById("cryptoDestinationConfirm").value.trim()){showWithdrawalMessage("The wallet addresses do not match. Check both entries and try again.");return}
+ if(!confirm("Review crypto withdrawal\n\nAmount: "+amount.toLocaleString("en-US",{maximumFractionDigits:8})+" "+currency+"\nNetwork: "+network+"\nDestination: "+destination+"\n\nConfirm that the asset, network and address match your receiving wallet. Requests are reviewed before processing; any fees will be confirmed during review."))return;
  const button=document.getElementById("cryptoWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
  try{
   const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"crypto",withdrawal_type:"crypto",amount:amount,currency:currency,asset:currency,crypto_asset:currency,network:network,wallet_address:destination,status:"pending"});
@@ -980,6 +988,9 @@ document.getElementById("bankWithdrawalForm").addEventListener("submit",async ev
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("bankAmount").value),currency=document.getElementById("bankCurrency").value;
  if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
+ const accountNumber=document.getElementById("bankAccountNumber").value.trim(),accountNumberConfirm=document.getElementById("bankAccountNumberConfirm").value.trim();
+ if(accountNumber.replace(/[\s-]/g,"").toUpperCase()!==accountNumberConfirm.replace(/[\s-]/g,"").toUpperCase()){showWithdrawalMessage("The account numbers do not match. Check both entries and try again.");return}
+ if(!confirm("Review bank withdrawal\n\nAmount: "+amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+currency+"\nBank: "+document.getElementById("bankName").value.trim()+"\nAccount holder: "+document.getElementById("bankAccountName").value.trim()+"\nAccount: "+accountNumber+"\nCountry: "+document.getElementById("bankCountry").value.trim()+"\n\nConfirm that the beneficiary details are correct. Requests are reviewed before processing; any fees will be confirmed during review."))return;
  const button=document.getElementById("bankWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
  try{
   const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"bank",withdrawal_type:"bank_transfer",amount:amount,currency:currency,account_holder:document.getElementById("bankAccountName").value.trim(),bank_name:document.getElementById("bankName").value.trim(),account_number:document.getElementById("bankAccountNumber").value.trim(),bank_country:document.getElementById("bankCountry").value.trim(),routing_or_swift:document.getElementById("bankRouting").value.trim()||null,status:"pending"});
