@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,6 +165,7 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 
 /* Withdrawal flow */
 .withdrawal-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,34px);margin-bottom:15px;border:1px solid rgba(99,168,255,.2);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(58,139,237,.18),transparent 38%),linear-gradient(135deg,#10243a,#0b192a 70%);}
+.withdrawal-balance{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;padding:17px 20px;border:1px solid rgba(43,221,136,.2);border-radius:13px;background:linear-gradient(110deg,rgba(43,221,136,.08),rgba(8,29,48,.72))}.withdrawal-balance-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.withdrawal-balance-value{margin-top:5px;color:#fff;font-size:23px;font-weight:900}.withdrawal-balance-note{color:#8da2ba;font-size:11px;line-height:1.5;text-align:right}
 .withdrawal-heading-copy h1{font-size:clamp(30px,4vw,40px);letter-spacing:-1.1px;margin:0 0 9px}.withdrawal-heading-copy p{max-width:620px;color:var(--muted);line-height:1.65;font-size:14px}.withdrawal-heading-mark{display:grid;place-items:center;width:62px;height:62px;flex:0 0 62px;border:1px solid rgba(111,183,255,.25);border-radius:18px;background:rgba(69,144,255,.12);color:#83caff;font-size:32px}
 .withdrawal-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}.withdrawal-step{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:13px;background:rgba(12,26,43,.82)}.withdrawal-step-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(68,143,255,.14);color:#82c2ff;font-size:11px;font-weight:900;letter-spacing:.5px}.withdrawal-step strong{display:block;margin:2px 0 5px;font-size:12px}.withdrawal-step p{color:var(--muted);font-size:11px;line-height:1.5}.withdrawal-security-note{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px;padding:15px 17px;border:1px solid rgba(255,189,102,.2);border-radius:12px;background:rgba(255,189,102,.055)}.withdrawal-security-icon{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:rgba(255,189,102,.13);color:#ffca7d;font-weight:900}.withdrawal-security-note p{color:#b6c3d3;font-size:12px;line-height:1.6}.withdrawal-security-note strong{color:#f3d39e}.withdrawal-form-card{padding:clamp(18px,2.5vw,26px)}.withdrawal-form-intro{margin-bottom:19px}.withdrawal-form-intro h2{font-size:20px;letter-spacing:-.4px;margin-bottom:6px}.withdrawal-form-intro p{color:var(--muted);font-size:12px;line-height:1.6}.withdrawal-form-intro .eyebrow{margin-bottom:7px}.withdrawal-form-card .method-tabs{padding:5px;border-radius:12px;background:rgba(4,14,25,.65);border:1px solid var(--border)}.withdrawal-form-card .method-tab{min-height:43px;border:1px solid transparent;background:transparent;border-radius:8px;color:#9caec3}.withdrawal-form-card .method-tab.active{color:white;border-color:rgba(85,160,255,.23);background:linear-gradient(100deg,rgba(67,141,255,.24),rgba(67,141,255,.11));box-shadow:0 3px 12px rgba(0,0,0,.15)}.withdrawal-form-card .field label{font-size:12px}.withdrawal-form-card .field input,.withdrawal-form-card .field select{min-height:49px}.withdrawal-form-card .form-note{padding:12px 14px;border-left:2px solid #4c9df4;border-radius:0 8px 8px 0;background:rgba(67,141,255,.065);font-size:12px}.withdrawal-form-card .btn-primary{min-height:47px;padding:0 21px}.withdrawal-history-link{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;color:var(--muted);font-size:12px}.withdrawal-history-link .btn{min-height:38px;border:1px solid var(--border);background:rgba(14,32,52,.8)}
 @media(max-width:650px){.withdrawal-heading{padding:22px 18px;border-radius:15px}.withdrawal-heading-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:26px}.withdrawal-heading-copy h1{font-size:30px}.withdrawal-heading-copy p{font-size:12px}.withdrawal-steps{grid-template-columns:1fr;gap:8px}.withdrawal-step{padding:13px}.withdrawal-step p{font-size:11px}.withdrawal-history-link{align-items:flex-start;flex-direction:column;padding:16px 2px}}
@@ -440,6 +440,7 @@ th{color:#9eb2c9}
   <div class="withdrawal-heading-copy"><div class="eyebrow">ACCOUNT WITHDRAWAL</div><h1>Withdraw funds</h1><p>Choose where you want your funds sent. Review every detail before you submit your request.</p></div>
   <div class="withdrawal-heading-mark" aria-hidden="true">↗</div>
 </div>
+<div class="withdrawal-balance" aria-live="polite"><div><div class="withdrawal-balance-label">Account balance</div><div class="withdrawal-balance-value" id="withdrawalBalance">—</div></div><div class="withdrawal-balance-note">Requests are reviewed before processing.<br>Available balance is shown in your account currency.</div></div>
 <div class="withdrawal-steps" aria-label="Withdrawal steps">
   <article class="withdrawal-step"><span class="withdrawal-step-number">01</span><div><strong>Choose a method</strong><p>Crypto wallet or bank transfer</p></div></article>
   <article class="withdrawal-step"><span class="withdrawal-step-number">02</span><div><strong>Check your details</strong><p>Confirm amount, destination and network</p></div></article>
@@ -448,6 +449,7 @@ th{color:#9eb2c9}
 <div class="withdrawal-security-note"><span class="withdrawal-security-icon" aria-hidden="true">✓</span><p><strong>Take a moment to verify.</strong> Crypto transfers can’t usually be reversed once sent. Make sure the wallet address and network match before submitting.</p></div>
 <div class="section-card withdrawal-form-card">
 <div class="withdrawal-form-intro"><div><div class="eyebrow">PAYOUT DETAILS</div><h2>Where should we send your funds?</h2><p>Your request will appear in account history after submission.</p></div></div>
+<div id="withdrawalMessage" class="message-box hidden" role="status" aria-live="polite"></div>
 <div class="method-tabs" role="tablist" aria-label="Withdrawal method"><button type="button" role="tab" aria-selected="true" class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">◈ &nbsp; Crypto</button><button type="button" role="tab" aria-selected="false" class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">▤ &nbsp; Bank transfer</button></div>
 <div id="cryptoWithdrawal" role="tabpanel" aria-labelledby="cryptoTabButton"><form id="cryptoWithdrawalForm"><div class="form-grid">
 <div class="field"><label>Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
@@ -663,6 +665,7 @@ async function loadAccountData(){
   const balance=Number(data?.balance||0),profit=Number(data?.total_profit||0);
   accountCurrency=data?.currency||"USD";
   document.getElementById("accountBalance").textContent=formatMoney(balance,accountCurrency);
+  const withdrawalBalance=document.getElementById("withdrawalBalance");if(withdrawalBalance)withdrawalBalance.textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalBalance").textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalCurrency").textContent=accountCurrency;
   document.getElementById("depositAmountLabel").textContent=`Deposit Amount (${accountCurrency})`;
@@ -957,30 +960,33 @@ function showWithdrawalMethod(method){
  if(method==="bank"){crypto.classList.add("hidden");bank.classList.remove("hidden");cryptoButton.classList.remove("active");bankButton.classList.add("active");cryptoButton.setAttribute("aria-selected","false");bankButton.setAttribute("aria-selected","true")}
  else{bank.classList.add("hidden");crypto.classList.remove("hidden");bankButton.classList.remove("active");cryptoButton.classList.add("active");bankButton.setAttribute("aria-selected","false");cryptoButton.setAttribute("aria-selected","true")}
 }
+function showWithdrawalMessage(message,type="error"){
+ const box=document.getElementById("withdrawalMessage");box.textContent=message;box.className="message-box "+type;box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
 document.getElementById("cryptoWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("cryptoAmount").value),currency=document.getElementById("cryptoCurrency").value,network=document.getElementById("cryptoNetwork").value,destination=document.getElementById("cryptoDestination").value.trim();
- if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid withdrawal amount.");return}
- if(!destination){alert("Enter your receiving wallet address.");return}
+ if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
+ if(!destination){showWithdrawalMessage("Enter your receiving wallet address.");return}
  const button=document.getElementById("cryptoWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
  try{
   const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"crypto",withdrawal_type:"crypto",amount:amount,currency:currency,asset:currency,crypto_asset:currency,network:network,wallet_address:destination,status:"pending"});
   if(error)throw error;
-  alert("Your withdrawal request has been submitted.");document.getElementById("cryptoWithdrawalForm").reset();await loadWithdrawalHistory();
- }catch(error){alert(getWithdrawalErrorMessage(error))}
+  document.getElementById("cryptoWithdrawalForm").reset();showWithdrawalMessage("Your crypto withdrawal request has been submitted for review.","success");await loadWithdrawalHistory();
+ }catch(error){showWithdrawalMessage(getWithdrawalErrorMessage(error))}
  finally{button.disabled=false;button.textContent="Submit Crypto Withdrawal"}
 });
 document.getElementById("bankWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("bankAmount").value),currency=document.getElementById("bankCurrency").value;
- if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid withdrawal amount.");return}
+ if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
  const button=document.getElementById("bankWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
  try{
   const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"bank",withdrawal_type:"bank_transfer",amount:amount,currency:currency,account_holder:document.getElementById("bankAccountName").value.trim(),bank_name:document.getElementById("bankName").value.trim(),account_number:document.getElementById("bankAccountNumber").value.trim(),bank_country:document.getElementById("bankCountry").value.trim(),routing_or_swift:document.getElementById("bankRouting").value.trim()||null,status:"pending"});
   if(error)throw error;
-  alert("Your bank withdrawal request has been submitted.");document.getElementById("bankWithdrawalForm").reset();await loadWithdrawalHistory();
+  document.getElementById("bankWithdrawalForm").reset();showWithdrawalMessage("Your bank withdrawal request has been submitted for review.","success");await loadWithdrawalHistory();
  }
-catch(error){alert(getWithdrawalErrorMessage(error))}
+catch(error){showWithdrawalMessage(getWithdrawalErrorMessage(error))}
 
  finally{button.disabled=false;button.textContent="Submit Bank Withdrawal"}
 });
@@ -993,7 +999,7 @@ async function loadWithdrawalHistory(){
   const rows=data||[];
   if(!rows.length){body.innerHTML="";empty.classList.remove("hidden");return}
   empty.classList.add("hidden");
-  body.innerHTML=rows.map(item=>`<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`).join("");
+  body.innerHTML=rows.map(item=>{const method=String(item.method||item.withdrawal_type||"—").replaceAll("_"," ");const amount=Number(item.amount);const amountText=Number.isFinite(amount)?amount.toLocaleString("en-US",{maximumFractionDigits:8}):"—";return `<tr><td style="text-transform:capitalize">${escapeHtml(method)}</td><td>${escapeHtml(amountText)}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`}).join("");
  }catch(error){console.error("Withdrawal history error:",error);body.innerHTML="";empty.textContent="Withdrawal history could not be loaded.";empty.classList.remove("hidden")}
 }
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
