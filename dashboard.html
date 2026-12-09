@@ -448,7 +448,7 @@ th{color:#9eb2c9}
 </div>
 <div class="withdrawal-security-note"><span class="withdrawal-security-icon" aria-hidden="true">✓</span><p><strong>Take a moment to verify.</strong> Crypto transfers can’t usually be reversed once sent. Make sure the wallet address and network match before submitting.</p></div>
 <div class="section-card withdrawal-form-card">
-<div class="withdrawal-form-intro"><div><div class="eyebrow">PAYOUT DETAILS</div><h2>Where should we send your funds?</h2><p>Your request will appear in account history after submission.</p></div></div>
+<div class="withdrawal-form-intro"><div><div class="eyebrow">PAYOUT DETAILS</div><h2>Where should we send your funds?</h2><p>Your request will appear in account history. Any platform fee is shown below before you submit.</p></div></div>
 <div class="withdrawal-fee-preview" id="withdrawalFeePreview" role="status">Loading your withdrawal fee…</div>
 <div class="method-tabs" role="tablist" aria-label="Withdrawal method"><button type="button" role="tab" aria-selected="true" class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">◈ &nbsp; Crypto</button><button type="button" role="tab" aria-selected="false" class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">▤ &nbsp; Bank transfer</button></div>
 <div id="cryptoWithdrawal" role="tabpanel" aria-labelledby="cryptoTabButton"><form id="cryptoWithdrawalForm"><div class="form-grid">
@@ -693,7 +693,7 @@ async function loadWithdrawalFee(){
   withdrawalFeeAmount=Number(data?.fee_amount||0);
   if(!Number.isFinite(withdrawalFeeAmount)||withdrawalFeeAmount<0)throw new Error("Invalid withdrawal fee configuration");
   withdrawalFeeLoaded=true;
-  preview.innerHTML=`<span class="withdrawal-fee-label">Withdrawal fee</span><strong>${escapeHtml(formatMoney(withdrawalFeeAmount,accountCurrency))}</strong><span class="withdrawal-fee-caption">Shown in your account currency and confirmed when you submit.</span>`;
+  preview.innerHTML=`<span class="withdrawal-fee-label">Platform withdrawal fee</span><strong>${escapeHtml(formatMoney(withdrawalFeeAmount,accountCurrency))}</strong><span class="withdrawal-fee-caption">Shown in your account currency before you submit.</span>`;
   cryptoButton.disabled=false;bankButton.disabled=false;
  }catch(error){
   console.error("Withdrawal fee loading error:",error);
