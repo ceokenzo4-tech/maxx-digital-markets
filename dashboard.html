@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,20 +166,10 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 
 /* Withdrawal flow */
 .withdrawal-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,34px);margin-bottom:15px;border:1px solid rgba(99,168,255,.2);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(58,139,237,.18),transparent 38%),linear-gradient(135deg,#10243a,#0b192a 70%);}
-.withdrawal-balance{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;padding:17px 20px;border:1px solid rgba(43,221,136,.2);border-radius:13px;background:linear-gradient(110deg,rgba(43,221,136,.08),rgba(8,29,48,.72))}.withdrawal-balance-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.withdrawal-balance-value{margin-top:5px;color:#fff;font-size:23px;font-weight:900}.withdrawal-balance-note{color:#8da2ba;font-size:11px;line-height:1.5;text-align:right}
-.withdrawal-review-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(1,8,15,.78);backdrop-filter:blur(7px)}.withdrawal-review-dialog{width:min(100%,540px);max-height:min(90vh,760px);overflow:auto;padding:25px;border:1px solid #285071;border-radius:18px;background:linear-gradient(145deg,#0b2034,#061522);box-shadow:0 24px 90px rgba(0,0,0,.5)}.withdrawal-review-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:19px}.withdrawal-review-top h2{font-size:23px;margin-bottom:6px}.withdrawal-review-top p{color:var(--muted);font-size:12px;line-height:1.55}.withdrawal-review-icon{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(85,160,255,.25);border-radius:13px;background:rgba(67,141,255,.12);color:#8ac6ff;font-size:21px}.withdrawal-review-rows{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:15px}.withdrawal-review-row{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-bottom:1px solid rgba(23,60,96,.72);font-size:12px}.withdrawal-review-row:last-child{border-bottom:0}.withdrawal-review-row span{color:#8298b1}.withdrawal-review-row strong{max-width:65%;text-align:right;overflow-wrap:anywhere}.withdrawal-review-notice{padding:12px 14px;margin-bottom:15px;border:1px solid rgba(255,189,102,.18);border-radius:10px;background:rgba(255,189,102,.055);color:#c4cfdd;font-size:11px;line-height:1.6}.withdrawal-review-check{display:flex;align-items:flex-start;gap:10px;color:#d8e2ef;font-size:12px;line-height:1.55;margin-bottom:18px}.withdrawal-review-check input{width:17px;height:17px;flex:0 0 17px;margin-top:1px;accent-color:#2385f5}.withdrawal-review-actions{display:flex;justify-content:flex-end;gap:9px}.withdrawal-review-actions .btn{min-width:115px}.withdrawal-review-actions .btn-secondary{border:1px solid var(--border);background:#081a2b}
 .withdrawal-heading-copy h1{font-size:clamp(30px,4vw,40px);letter-spacing:-1.1px;margin:0 0 9px}.withdrawal-heading-copy p{max-width:620px;color:var(--muted);line-height:1.65;font-size:14px}.withdrawal-heading-mark{display:grid;place-items:center;width:62px;height:62px;flex:0 0 62px;border:1px solid rgba(111,183,255,.25);border-radius:18px;background:rgba(69,144,255,.12);color:#83caff;font-size:32px}
 .withdrawal-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}.withdrawal-step{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:13px;background:rgba(12,26,43,.82)}.withdrawal-step-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(68,143,255,.14);color:#82c2ff;font-size:11px;font-weight:900;letter-spacing:.5px}.withdrawal-step strong{display:block;margin:2px 0 5px;font-size:12px}.withdrawal-step p{color:var(--muted);font-size:11px;line-height:1.5}.withdrawal-security-note{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px;padding:15px 17px;border:1px solid rgba(255,189,102,.2);border-radius:12px;background:rgba(255,189,102,.055)}.withdrawal-security-icon{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:rgba(255,189,102,.13);color:#ffca7d;font-weight:900}.withdrawal-security-note p{color:#b6c3d3;font-size:12px;line-height:1.6}.withdrawal-security-note strong{color:#f3d39e}.withdrawal-form-card{padding:clamp(18px,2.5vw,26px)}.withdrawal-form-intro{margin-bottom:19px}.withdrawal-form-intro h2{font-size:20px;letter-spacing:-.4px;margin-bottom:6px}.withdrawal-form-intro p{color:var(--muted);font-size:12px;line-height:1.6}.withdrawal-form-intro .eyebrow{margin-bottom:7px}.withdrawal-form-card .method-tabs{padding:5px;border-radius:12px;background:rgba(4,14,25,.65);border:1px solid var(--border)}.withdrawal-form-card .method-tab{min-height:43px;border:1px solid transparent;background:transparent;border-radius:8px;color:#9caec3}.withdrawal-form-card .method-tab.active{color:white;border-color:rgba(85,160,255,.23);background:linear-gradient(100deg,rgba(67,141,255,.24),rgba(67,141,255,.11));box-shadow:0 3px 12px rgba(0,0,0,.15)}.withdrawal-form-card .field label{font-size:12px}.withdrawal-form-card .field input,.withdrawal-form-card .field select{min-height:49px}.withdrawal-form-card .form-note{padding:12px 14px;border-left:2px solid #4c9df4;border-radius:0 8px 8px 0;background:rgba(67,141,255,.065);font-size:12px}.withdrawal-form-card .btn-primary{min-height:47px;padding:0 21px}.withdrawal-history-link{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;color:var(--muted);font-size:12px}.withdrawal-history-link .btn{min-height:38px;border:1px solid var(--border);background:rgba(14,32,52,.8)}
+.withdrawal-fee-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:13px 15px;border:1px solid rgba(100,163,232,.18);border-radius:10px;background:rgba(63,127,194,.07);color:#bdcadd;font-size:12px;line-height:1.5}.withdrawal-fee-preview strong{color:#f4f8ff;font-size:14px}.withdrawal-fee-label{font-weight:800;color:#d7e7f7}.withdrawal-fee-caption{color:var(--muted)}.withdrawal-fee-preview.has-error{border-color:rgba(255,114,125,.35);background:rgba(255,114,125,.07);color:#ffb5bb}
 @media(max-width:650px){.withdrawal-heading{padding:22px 18px;border-radius:15px}.withdrawal-heading-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:26px}.withdrawal-heading-copy h1{font-size:30px}.withdrawal-heading-copy p{font-size:12px}.withdrawal-steps{grid-template-columns:1fr;gap:8px}.withdrawal-step{padding:13px}.withdrawal-step p{font-size:11px}.withdrawal-history-link{align-items:flex-start;flex-direction:column;padding:16px 2px}}
-@media(max-width:520px){.withdrawal-review-dialog{padding:20px 16px;border-radius:15px}.withdrawal-review-top h2{font-size:20px}.withdrawal-review-row{padding:11px;font-size:11px}.withdrawal-review-actions{display:grid;grid-template-columns:1fr 1fr}.withdrawal-review-actions .btn{min-width:0}}
-
-/* Main dashboard enhancements */
-.dashboard-refresh-button{min-height:40px;padding:0 13px;border:1px solid rgba(130,194,255,.25);border-radius:8px;background:rgba(8,27,45,.82);color:#c8def4;font-size:11px;font-weight:800}.dashboard-refresh-button:disabled{opacity:.6;cursor:wait}.dashboard-updated{align-self:center;color:#92a8c0;font-size:10px}.dashboard-performance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-1px 0 12px}.dashboard-performance-card{min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(140deg,rgba(12,29,48,.92),rgba(6,20,33,.9))}.dashboard-performance-card span{display:block;color:#8095ae;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}.dashboard-performance-card strong{display:block;font-size:18px;overflow-wrap:anywhere}.dashboard-performance-card small{display:block;color:#7188a3;font-size:9px;margin-top:5px}
-@media(max-width:650px){.dashboard-performance{grid-template-columns:1fr 1fr}.dashboard-performance-card:last-child{grid-column:1/-1}.dashboard-updated{display:none}.dashboard-refresh-button{padding:0 10px}}
-
-/* Dashboard request tracking and trade controls */
-.dashboard-request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 15px}.dashboard-request-card{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 18px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(140deg,rgba(12,29,48,.92),rgba(6,20,33,.9))}.dashboard-request-label{color:#8fa4bc;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.dashboard-request-value{margin-top:7px;font-size:23px;font-weight:900}.dashboard-request-card p{color:#7188a3;font-size:10px;margin-top:4px}.dashboard-request-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(67,141,255,.12);color:#8ac6ff;font-size:18px}.dashboard-request-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;border:0;background:transparent;color:#79b8ff;font-size:10px;font-weight:800;padding:0}.trade-range-control{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--border);border-radius:9px;background:#071522}.trade-range-button{min-height:29px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:#91a5bb;font-size:9px;font-weight:800}.trade-range-button.active{color:white;background:#173b60}
-@media(max-width:650px){.dashboard-request-grid{grid-template-columns:1fr}.dashboard-request-card{padding:15px}.trade-range-button{padding:0 7px}}
 
 /* Refined dashboard styling */
 :root{--bg:#07111f;--panel:#0c1a2b;--panel2:#102238;--border:rgba(148,177,211,.15);--text:#f4f7fc;--muted:#94a6bc;--blue:#438dff;--cyan:#55c8e8;--green:#48d79a;--red:#ff727d;--orange:#ffbd66}
@@ -216,47 +207,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .table-wrap{border-radius:11px;border-color:var(--border)}
 th{color:#9eb2c9}
 .footer{color:#71859d}
-/* Portfolio dashboard visual refresh */
-#page-dashboard .dashboard-hero{display:flex;align-items:stretch;gap:30px;min-height:255px;padding:clamp(26px,4vw,46px);background:radial-gradient(ellipse at 88% 8%,rgba(43,160,230,.22),transparent 31%),linear-gradient(115deg,rgba(4,16,30,.98),rgba(8,31,53,.9)),url("assets/dashboard-trading-bg.png") center/cover no-repeat;box-shadow:0 22px 55px rgba(0,0,0,.22)}
-#page-dashboard .dashboard-hero::after{right:22%;top:0;width:35%;height:100%;opacity:.38;background:linear-gradient(135deg,transparent 27%,rgba(0,174,255,.08) 48%,rgba(0,174,255,.19) 49%,transparent 51%)}
-#page-dashboard .dashboard-hero .welcome-content{display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0}
-#page-dashboard .dashboard-live-label{display:inline-flex;align-items:center;gap:9px;width:max-content;margin-bottom:17px;color:#8bdcf3;font-size:10px;font-weight:900;letter-spacing:1.8px}
-#page-dashboard .dashboard-live-label .status-dot,#page-dashboard .dashboard-live-chip .status-dot{width:7px;height:7px;flex:0 0 7px}
-#page-dashboard .dashboard-hero .welcome-title{font-size:clamp(34px,4.5vw,55px);line-height:1.04}
-#page-dashboard .dashboard-hero-copy{max-width:490px;margin-top:13px;color:#9aadc2;font-size:13px;line-height:1.6}
-#page-dashboard .dashboard-hero-side{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:min(40%,420px);padding:19px 0 19px 25px;border-left:1px solid rgba(151,196,233,.17)}
-#page-dashboard .dashboard-hero-balance-label{color:#94abc3;font-size:10px;font-weight:900;letter-spacing:1.6px}
-#page-dashboard .dashboard-hero-balance{margin-top:8px;color:white;font-size:clamp(30px,3.6vw,43px);font-weight:900;letter-spacing:-1.5px;overflow-wrap:anywhere}
-#page-dashboard .dashboard-hero-currency{margin-top:4px;color:#8298b0;font-size:11px}
-#page-dashboard .pro-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
-#page-dashboard .dashboard-updated{flex-basis:100%;text-align:right;margin-top:1px}
-#page-dashboard .dashboard-refresh-button{min-height:44px}
-#page-dashboard .dashboard-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:27px 1px 13px}
-#page-dashboard .dashboard-section-heading .eyebrow{margin-bottom:5px;font-size:9px}
-#page-dashboard .dashboard-section-heading h2{font-size:20px;letter-spacing:-.45px;margin-bottom:4px}
-#page-dashboard .dashboard-section-heading p{color:var(--muted);font-size:11px;line-height:1.5}
-#page-dashboard .dashboard-live-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(70,215,154,.16);border-radius:20px;background:rgba(43,221,136,.06);color:#9ddcbe;font-size:9px;font-weight:800;white-space:nowrap}
-#page-dashboard .market-ticker{min-height:75px;margin-bottom:9px;border-radius:12px}
-#page-dashboard .market-selectors{gap:9px;margin-bottom:15px}
-#page-dashboard .market-select-button{min-height:62px;padding:12px 14px;border-radius:11px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-#page-dashboard .market-select-button:hover{transform:translateY(-2px)}
-#page-dashboard .account-overview-heading{margin-top:28px}
-#page-dashboard .professional-account-grid{gap:11px;margin-bottom:11px}
-#page-dashboard .professional-account-card{position:relative;min-height:120px;overflow:hidden;border-radius:13px;transition:transform .18s ease,border-color .18s ease}
-#page-dashboard .professional-account-card::after{position:absolute;content:"";right:-22px;bottom:-38px;width:110px;height:110px;border:1px solid rgba(110,174,240,.07);border-radius:50%;box-shadow:0 0 0 15px rgba(110,174,240,.025),0 0 0 31px rgba(110,174,240,.018)}
-#page-dashboard .professional-account-card:hover{transform:translateY(-2px);border-color:rgba(103,169,247,.32)}
-#page-dashboard .dashboard-performance-card{border-radius:12px;padding:16px 18px}
-#page-dashboard .trading-terminal-grid{gap:12px;margin-top:15px}
-#page-dashboard .terminal-panel{border-radius:14px}
-#page-dashboard .terminal-header{min-height:66px}
-#page-dashboard .professional-chart-shell{height:490px}
-#page-dashboard .recent-trades-panel{margin-top:13px;border-radius:14px}
-#page-dashboard .dashboard-quick-actions{gap:11px;margin-top:14px}
-#page-dashboard .quick-action{min-height:88px;padding:15px;border-radius:12px;transition:transform .18s ease,border-color .18s ease}
-#page-dashboard .quick-action:hover{transform:translateY(-2px);border-color:rgba(103,169,247,.35)}
-@media(max-width:900px){#page-dashboard .dashboard-hero-side{min-width:34%}#page-dashboard .pro-header-actions{justify-content:flex-start}#page-dashboard .dashboard-updated{text-align:left}}
-@media(max-width:650px){#page-dashboard .dashboard-hero{display:flex;flex-direction:column;gap:20px;min-height:0;padding:24px 19px}#page-dashboard .dashboard-hero .welcome-title{font-size:34px}#page-dashboard .dashboard-hero-side{align-items:flex-start;min-width:0;padding:17px 0 0;border-left:0;border-top:1px solid rgba(151,196,233,.17)}#page-dashboard .dashboard-hero-balance{font-size:31px}#page-dashboard .pro-header-actions{width:100%;justify-content:flex-start;margin-top:15px}#page-dashboard .pro-deposit-button,#page-dashboard .pro-withdraw-button{flex:1;min-width:0;padding:0 11px}#page-dashboard .dashboard-refresh-button{flex:0 0 auto}#page-dashboard .dashboard-section-heading{align-items:flex-start;margin-top:23px}#page-dashboard .dashboard-section-heading h2{font-size:18px}#page-dashboard .professional-chart-shell{height:420px}#page-dashboard .dashboard-quick-actions{grid-template-columns:1fr}}
-@media(max-width:420px){#page-dashboard .dashboard-live-chip{font-size:8px;padding:7px}#page-dashboard .dashboard-hero .welcome-title{font-size:30px}#page-dashboard .professional-chart-shell{height:385px}}
 @media(max-width:900px){.layout{display:block}.sidebar{background:#091727;backdrop-filter:blur(16px)}}
 @media(max-width:650px){.topbar{height:64px}.main{padding:16px 13px 35px}.pro-dashboard-header{min-height:225px;padding:23px 19px;border-radius:16px}.pro-dashboard-header .welcome-title{font-size:34px}.section-card{padding:18px 15px}.professional-account-card{min-height:98px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -293,23 +243,19 @@ th{color:#9eb2c9}
 <main class="main">
 
 <section id="page-dashboard" class="dashboard-page active">
-<div class="pro-dashboard-header dashboard-hero">
+<div class="pro-dashboard-header">
 <div class="welcome-content">
-<div class="dashboard-live-label"><span class="status-dot"></span> LIVE TRADING ACCOUNT</div>
+<div class="eyebrow">LIVE TRADING ACCOUNT</div>
 <h1 class="welcome-title">Welcome back,<br><span id="welcomeName">User</span></h1>
-<p class="dashboard-hero-copy">Your account at a glance. Track your balance, follow the markets, and manage your next move.</p>
 </div>
-<div class="dashboard-hero-side"><div class="dashboard-hero-balance-label">ACCOUNT BALANCE</div><div class="dashboard-hero-balance" id="dashboardHeroBalance">$0.00</div><div class="dashboard-hero-currency">Current account value</div><div class="pro-header-actions">
+<div class="pro-header-actions">
 <button class="pro-deposit-button" onclick="showPage('deposit')">↓ Deposit</button>
 <button class="pro-withdraw-button" onclick="showPage('withdraw')">↑ Withdraw</button>
-<button class="dashboard-refresh-button" id="dashboardRefreshButton" type="button" onclick="refreshDashboard()">⟳ Refresh</button>
-<span class="dashboard-updated" id="dashboardUpdated" aria-live="polite">Account data loaded securely</span>
-</div>
 </div>
 </div>
 
-<div class="dashboard-section-heading">
-<div><div class="eyebrow">MARKETS</div><h2>Live market quotes</h2><p>Follow key markets and open a chart for more detail.</p></div><span class="dashboard-live-chip"><span class="status-dot"></span> Market feed</span>
+<div class="section-title" style="margin:0 0 9px">
+<div><h2>Live Market Quotes</h2></div>
 </div>
 <div class="market-ticker">
 <div class="tradingview-widget-container">
@@ -341,24 +287,10 @@ th{color:#9eb2c9}
 <button type="button" class="market-select-button" data-symbol="FX:GBPUSD" data-name="GBP/USD" data-description="Pound / U.S. Dollar" data-icon="🇬🇧" data-color="#6a55b5"><strong>🇬🇧 GBP/USD</strong><span>Pound / U.S. Dollar</span></button>
 </div>
 
-<div class="dashboard-section-heading account-overview-heading">
-<div><div class="eyebrow">YOUR ACCOUNT</div><h2>Portfolio overview</h2><p>Performance based on activity recorded in your account.</p></div>
-</div>
 <div class="professional-account-grid">
 <div class="professional-account-card"><div class="metric-icon">◫</div><div><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="accountBalance">$0.00</div><div class="metric-small">Available account balance</div></div></div>
 <div class="professional-account-card"><div class="metric-icon green-icon">↗</div><div><div class="metric-label">TOTAL PROFIT</div><div class="metric-value profit-positive" id="totalProfit">$0.00</div><div class="metric-small">Trading performance</div></div></div>
 <div class="professional-account-card"><div class="metric-icon blue-icon">⇄</div><div><div class="metric-label">TOTAL TRADES</div><div class="metric-value" id="totalTrades">0</div><div class="metric-small">Recorded trades</div></div></div>
-</div>
-
-<div class="dashboard-performance" aria-label="Trading performance insights">
-<div class="dashboard-performance-card"><span>Win rate</span><strong id="dashboardWinRate">—</strong><small>Closed trades with positive results</small></div>
-<div class="dashboard-performance-card"><span>Profitable trades</span><strong id="dashboardWinningTrades">—</strong><small id="dashboardClosedTrades">Closed trades: —</small></div>
-<div class="dashboard-performance-card"><span>Average result</span><strong id="dashboardAverageResult">—</strong><small>Average per closed trade</small></div>
-</div>
-
-<div class="dashboard-request-grid" aria-label="Deposit and withdrawal request status">
-<article class="dashboard-request-card"><div><div class="dashboard-request-label">Deposits awaiting review</div><div class="dashboard-request-value" id="dashboardPendingDeposits">—</div><p id="dashboardDepositActivity">Loading deposit activity…</p><button class="dashboard-request-link" type="button" onclick="showPage('history')">View deposit history <span aria-hidden="true">→</span></button></div><div class="dashboard-request-icon" aria-hidden="true">↓</div></article>
-<article class="dashboard-request-card"><div><div class="dashboard-request-label">Withdrawals awaiting review</div><div class="dashboard-request-value" id="dashboardPendingWithdrawals">—</div><p id="dashboardWithdrawalActivity">Loading withdrawal activity…</p><button class="dashboard-request-link" type="button" onclick="showPage('history')">View withdrawal history <span aria-hidden="true">→</span></button></div><div class="dashboard-request-icon" aria-hidden="true">↑</div></article>
 </div>
 
 <div class="trading-terminal-grid">
@@ -395,7 +327,7 @@ th{color:#9eb2c9}
 </div>
 
 <div class="terminal-panel recent-trades-panel">
-<div class="terminal-header"><div><div class="terminal-title">Recent Trades</div><div class="terminal-subtitle" id="recentTradesSubtitle">Latest trading activity</div></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end"><div class="trade-range-control" role="group" aria-label="Filter recent trades by date"><button type="button" class="trade-range-button active" data-trade-range="all">All</button><button type="button" class="trade-range-button" data-trade-range="7">7D</button><button type="button" class="trade-range-button" data-trade-range="30">30D</button></div><button class="view-history-button" onclick="showPage('history')">VIEW ALL</button></div></div>
+<div class="terminal-header"><div><div class="terminal-title">Recent Trades</div><div class="terminal-subtitle">Latest trading activity</div></div><button class="view-history-button" onclick="showPage('history')">VIEW ALL</button></div>
 <div class="table-wrap" style="border:0;border-radius:0">
 <table><thead><tr><th>Market</th><th>Type</th><th>Volume</th><th>Result</th><th>Status</th><th>Closed</th></tr></thead><tbody id="tradeHistoryBody"></tbody></table>
 <div id="tradeHistoryEmpty" class="empty hidden">No trades are available yet.</div>
@@ -509,7 +441,6 @@ th{color:#9eb2c9}
   <div class="withdrawal-heading-copy"><div class="eyebrow">ACCOUNT WITHDRAWAL</div><h1>Withdraw funds</h1><p>Choose where you want your funds sent. Review every detail before you submit your request.</p></div>
   <div class="withdrawal-heading-mark" aria-hidden="true">↗</div>
 </div>
-<div class="withdrawal-balance" aria-live="polite"><div><div class="withdrawal-balance-label">Account balance</div><div class="withdrawal-balance-value" id="withdrawalBalance">—</div></div><div class="withdrawal-balance-note">Requests are reviewed before processing.<br>Available balance is shown in your account currency.</div></div>
 <div class="withdrawal-steps" aria-label="Withdrawal steps">
   <article class="withdrawal-step"><span class="withdrawal-step-number">01</span><div><strong>Choose a method</strong><p>Crypto wallet or bank transfer</p></div></article>
   <article class="withdrawal-step"><span class="withdrawal-step-number">02</span><div><strong>Check your details</strong><p>Confirm amount, destination and network</p></div></article>
@@ -518,38 +449,26 @@ th{color:#9eb2c9}
 <div class="withdrawal-security-note"><span class="withdrawal-security-icon" aria-hidden="true">✓</span><p><strong>Take a moment to verify.</strong> Crypto transfers can’t usually be reversed once sent. Make sure the wallet address and network match before submitting.</p></div>
 <div class="section-card withdrawal-form-card">
 <div class="withdrawal-form-intro"><div><div class="eyebrow">PAYOUT DETAILS</div><h2>Where should we send your funds?</h2><p>Your request will appear in account history after submission.</p></div></div>
-<div id="withdrawalMessage" class="message-box hidden" role="status" aria-live="polite"></div>
+<div class="withdrawal-fee-preview" id="withdrawalFeePreview" role="status">Loading your withdrawal fee…</div>
 <div class="method-tabs" role="tablist" aria-label="Withdrawal method"><button type="button" role="tab" aria-selected="true" class="method-tab active" id="cryptoTabButton" onclick="showWithdrawalMethod('crypto')">◈ &nbsp; Crypto</button><button type="button" role="tab" aria-selected="false" class="method-tab" id="bankTabButton" onclick="showWithdrawalMethod('bank')">▤ &nbsp; Bank transfer</button></div>
 <div id="cryptoWithdrawal" role="tabpanel" aria-labelledby="cryptoTabButton"><form id="cryptoWithdrawalForm"><div class="form-grid">
-<div class="field"><label for="cryptoCurrency">Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
-<div class="field"><label for="cryptoAmount">Withdrawal Amount</label><input id="cryptoAmount" type="number" step="any" min="0.00000001" inputmode="decimal" placeholder="0.00" required></div>
-<div class="field"><label for="cryptoNetwork">Network</label><select id="cryptoNetwork" required></select></div>
-<div class="field"><label for="cryptoDestination">Receiving Wallet Address</label><input id="cryptoDestination" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your wallet address" required></div>
-<div class="field full"><label for="cryptoDestinationConfirm">Confirm Wallet Address</label><input id="cryptoDestinationConfirm" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Re-enter the receiving address" required></div>
-</div><p class="form-note">Choose the network supported by your receiving wallet. The address and network must match. Any applicable network or processing fee will be confirmed during review.</p><button class="btn btn-primary" id="cryptoWithdrawBtn" type="submit">Review Crypto Withdrawal</button></form></div>
+<div class="field"><label>Cryptocurrency</label><select id="cryptoCurrency"><option>BTC</option><option>ETH</option><option>USDT</option><option>USDC</option></select></div>
+<div class="field"><label>Withdrawal Amount</label><input id="cryptoAmount" type="number" step="any" min="0.00000001" required></div>
+<div class="field"><label>Network</label><select id="cryptoNetwork"><option>Bitcoin</option><option>Ethereum</option><option>TRC20</option><option>BEP20</option></select></div>
+<div class="field"><label>Receiving Wallet Address</label><input id="cryptoDestination" required></div>
+</div><p class="form-note">Carefully verify the receiving wallet address and network.</p><button class="btn btn-primary" id="cryptoWithdrawBtn">Submit Crypto Withdrawal</button></form></div>
 <div id="bankWithdrawal" class="hidden" role="tabpanel" aria-labelledby="bankTabButton"><form id="bankWithdrawalForm"><div class="form-grid">
-<div class="field"><label for="bankAmount">Withdrawal Amount</label><input id="bankAmount" type="number" min=".01" step=".01" inputmode="decimal" placeholder="0.00" required></div>
-<div class="field"><label for="bankCurrency">Payout Currency</label><select id="bankCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
-<div class="field"><label for="bankName">Bank Name</label><input id="bankName" autocomplete="organization" required></div>
-<div class="field"><label for="bankAccountName">Account Holder Name</label><input id="bankAccountName" autocomplete="name" required></div>
-<div class="field"><label for="bankAccountNumber">Account Number / IBAN</label><input id="bankAccountNumber" autocomplete="off" required></div>
-<div class="field"><label for="bankAccountNumberConfirm">Confirm Account Number / IBAN</label><input id="bankAccountNumberConfirm" autocomplete="off" required></div>
-<div class="field"><label for="bankCountry">Bank Country</label><input id="bankCountry" autocomplete="country-name" required></div>
-<div class="field"><label for="bankRouting">Routing Number / SWIFT / BIC</label><input id="bankRouting" autocomplete="off"></div>
-</div><p class="form-note">Enter the beneficiary details exactly as registered with your bank. Any transfer or intermediary bank fees will be confirmed during review.</p><button class="btn btn-primary" id="bankWithdrawBtn" type="submit">Review Bank Withdrawal</button></form></div>
+<div class="field"><label>Withdrawal Amount</label><input id="bankAmount" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>Currency</label><select id="bankCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
+<div class="field"><label>Bank Name</label><input id="bankName" required></div>
+<div class="field"><label>Account Holder Name</label><input id="bankAccountName" required></div>
+<div class="field"><label>Account Number</label><input id="bankAccountNumber" required></div>
+<div class="field"><label>Bank Country</label><input id="bankCountry" required></div>
+<div class="field full"><label>Routing Number / SWIFT / BIC</label><input id="bankRouting"></div>
+</div><button class="btn btn-primary" id="bankWithdrawBtn">Submit Bank Withdrawal</button></form></div>
 </div>
 <div class="withdrawal-history-link"><span>Already submitted a withdrawal?</span><button type="button" class="btn" onclick="showPage('history')">View account history&nbsp; →</button></div>
 </section>
-
-<div id="withdrawalReviewOverlay" class="withdrawal-review-overlay hidden" role="presentation">
-  <section class="withdrawal-review-dialog" role="dialog" aria-modal="true" aria-labelledby="withdrawalReviewTitle" aria-describedby="withdrawalReviewDescription">
-    <div class="withdrawal-review-top"><div><div class="eyebrow">FINAL CHECK</div><h2 id="withdrawalReviewTitle">Review withdrawal</h2><p id="withdrawalReviewDescription">Check the payout details carefully before sending your request for review.</p></div><div class="withdrawal-review-icon" aria-hidden="true">✓</div></div>
-    <div id="withdrawalReviewRows" class="withdrawal-review-rows"></div>
-    <div class="withdrawal-review-notice">Your request will be submitted as pending review. Any processing or network fees and the final payout amount will be confirmed by the account team before processing.</div>
-    <label class="withdrawal-review-check"><input id="withdrawalReviewCheck" type="checkbox"><span>I have checked the amount and payout destination. I understand this request is subject to review.</span></label>
-    <div class="withdrawal-review-actions"><button type="button" class="btn btn-secondary" id="cancelWithdrawalReview">Go back</button><button type="button" class="btn btn-primary" id="confirmWithdrawalReview" disabled>Submit request</button></div>
-  </section>
-</div>
 
 <section id="page-history" class="dashboard-page">
 <div class="page-header"><div class="eyebrow">ACCOUNT ACTIVITY</div><h1>History</h1><p>View your trading, deposit and withdrawal activity.</p></div>
@@ -595,8 +514,8 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHA
 
 let currentUser=null;
 let accountCurrency="USD";
-let dashboardTradeRows=[];
-let dashboardTradeRange="all";
+let withdrawalFeeAmount=0;
+let withdrawalFeeLoaded=false;
 let activeDepositWallets=[];
 let selectedDepositWallet=null;
 let depositPreviewUrl=null;
@@ -721,9 +640,8 @@ async function secureDashboard(){
   currentUser=session.user;
   loadUserInformation(currentUser);
   await loadAccountData();
+  await loadWithdrawalFee();
   await loadTrades();
-  await loadDashboardRequests();
-  document.getElementById("dashboardUpdated").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
   document.getElementById("loadingScreen").style.display="none";
   document.getElementById("app").style.display="block";
  }catch(error){console.error("Dashboard authentication error:",error);window.location.replace("login.html")}
@@ -750,8 +668,6 @@ async function loadAccountData(){
   const balance=Number(data?.balance||0),profit=Number(data?.total_profit||0);
   accountCurrency=data?.currency||"USD";
   document.getElementById("accountBalance").textContent=formatMoney(balance,accountCurrency);
-  const dashboardHeroBalance=document.getElementById("dashboardHeroBalance");if(dashboardHeroBalance)dashboardHeroBalance.textContent=formatMoney(balance,accountCurrency);
-  const withdrawalBalance=document.getElementById("withdrawalBalance");if(withdrawalBalance)withdrawalBalance.textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalBalance").textContent=formatMoney(balance,accountCurrency);
   document.getElementById("terminalCurrency").textContent=accountCurrency;
   document.getElementById("depositAmountLabel").textContent=`Deposit Amount (${accountCurrency})`;
@@ -764,6 +680,26 @@ async function loadAccountData(){
   terminalProfit.classList.remove("profit-positive","profit-negative");
   terminalProfit.classList.add(profit<0?"profit-negative":"profit-positive");
  }catch(error){console.error("Account data error:",error)}
+}
+
+async function loadWithdrawalFee(){
+ const preview=document.getElementById("withdrawalFeePreview");
+ const cryptoButton=document.getElementById("cryptoWithdrawBtn"),bankButton=document.getElementById("bankWithdrawBtn");
+ cryptoButton.disabled=true;bankButton.disabled=true;
+ preview.textContent="Loading your withdrawal fee…";
+ try{
+  const {data,error}=await supabaseClient.from("client_withdrawal_fees").select("fee_amount").eq("user_id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  withdrawalFeeAmount=Number(data?.fee_amount||0);
+  if(!Number.isFinite(withdrawalFeeAmount)||withdrawalFeeAmount<0)throw new Error("Invalid withdrawal fee configuration");
+  withdrawalFeeLoaded=true;
+  preview.innerHTML=`<span class="withdrawal-fee-label">Withdrawal fee</span><strong>${escapeHtml(formatMoney(withdrawalFeeAmount,accountCurrency))}</strong><span class="withdrawal-fee-caption">Shown in your account currency and confirmed when you submit.</span>`;
+  cryptoButton.disabled=false;bankButton.disabled=false;
+ }catch(error){
+  console.error("Withdrawal fee loading error:",error);
+  preview.textContent="We couldn’t load your withdrawal fee. Please refresh or contact support before submitting a request.";
+  preview.classList.add("has-error");
+ }
 }
 
 function showBotMessage(message, type = "error") {
@@ -914,24 +850,6 @@ function tradeRow(trade){
  const status=trade.status||"closed";
  return `<tr><td class="market-name">${escapeHtml(market)}</td><td><span class="trade-type ${escapeHtml(type)}">${escapeHtml(type.toUpperCase())}</span></td><td>${escapeHtml(volume)}</td><td class="trade-result ${profit<0?"profit-negative":"profit-positive"}">${escapeHtml(formatTradeResult(profit))}</td><td>${statusBadge(status)}</td><td>${escapeHtml(formatDate(getTradeDate(trade)))}</td></tr>`;
 }
-function updateDashboardPerformance(trades){
- const closed=(trades||[]).filter(trade=>(["closed","complete","completed","settled"].includes(String(trade.status||"").toLowerCase())||Boolean(trade.closed_at))&&trade.profit_loss!==null&&trade.profit_loss!==undefined&&trade.profit_loss!=="").map(trade=>Number(trade.profit_loss)).filter(Number.isFinite);
- const winners=closed.filter(result=>result>0).length,total=closed.length,winRate=total?(winners/total*100):null,average=total?closed.reduce((sum,result)=>sum+result,0)/total:null;
- document.getElementById("dashboardWinRate").textContent=winRate===null?"—":winRate.toFixed(1)+"%";
- document.getElementById("dashboardWinningTrades").textContent=total?String(winners):"—";
- document.getElementById("dashboardClosedTrades").textContent="Closed trades: "+(total||"—");
- const averageElement=document.getElementById("dashboardAverageResult");averageElement.textContent=average===null?"—":formatTradeResult(average);averageElement.classList.toggle("profit-negative",average<0);averageElement.classList.toggle("profit-positive",average>=0);
-}
-function renderRecentTrades(){
- const body=document.getElementById("tradeHistoryBody"),empty=document.getElementById("tradeHistoryEmpty"),subtitle=document.getElementById("recentTradesSubtitle");
- const cutoff=dashboardTradeRange==="all"?null:Date.now()-Number(dashboardTradeRange)*24*60*60*1000;
- const rows=dashboardTradeRows.filter(trade=>{if(!cutoff)return true;const timestamp=new Date(getTradeDate(trade)||0).getTime();return Number.isFinite(timestamp)&&timestamp>=cutoff}).slice(0,5);
- document.querySelectorAll("[data-trade-range]").forEach(button=>{const active=button.dataset.tradeRange===dashboardTradeRange;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
- subtitle.textContent=dashboardTradeRange==="all"?"Latest trading activity":"Latest activity · past "+dashboardTradeRange+" days";
- if(!rows.length){body.innerHTML="";empty.textContent=dashboardTradeRange==="all"?"No trades are available yet.":"No trades found in this date range.";empty.classList.remove("hidden");return}
- empty.classList.add("hidden");body.innerHTML=rows.map(tradeRow).join("");
-}
-document.querySelectorAll("[data-trade-range]").forEach(button=>button.addEventListener("click",()=>{dashboardTradeRange=button.dataset.tradeRange;renderRecentTrades()}));
 async function loadTrades(){
  if(!currentUser)return;
  const recentBody=document.getElementById("tradeHistoryBody"),fullBody=document.getElementById("fullTradeHistoryBody");
@@ -940,37 +858,13 @@ async function loadTrades(){
   const {data,error}=await supabaseClient.from("trades").select("*").eq("user_id",currentUser.id);
   if(error)throw error;
   const sorted=[...(data||[])].sort((a,b)=>new Date(getTradeDate(b)||0)-new Date(getTradeDate(a)||0));
-  dashboardTradeRows=sorted;
-  updateDashboardPerformance(sorted);
-  renderRecentTrades();
   document.getElementById("totalTrades").textContent=sorted.length;
   document.getElementById("terminalTrades").textContent=sorted.length;
-  if(!sorted.length){fullBody.innerHTML="";fullEmpty.classList.remove("hidden");return}
-  fullEmpty.classList.add("hidden");
+  if(!sorted.length){recentBody.innerHTML="";fullBody.innerHTML="";recentEmpty.classList.remove("hidden");fullEmpty.classList.remove("hidden");return}
+  recentEmpty.classList.add("hidden");fullEmpty.classList.add("hidden");
+  recentBody.innerHTML=sorted.slice(0,5).map(tradeRow).join("");
   fullBody.innerHTML=sorted.map(tradeRow).join("");
  }catch(error){console.error("Trades error:",error)}
-}
-async function loadDashboardRequests(){
- if(!currentUser)return;
- const deposits=document.getElementById("dashboardPendingDeposits"),withdrawals=document.getElementById("dashboardPendingWithdrawals");
- try{
-  const [depositResult,withdrawalResult]=await Promise.all([
-   supabaseClient.from("deposit_requests").select("status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
-   supabaseClient.from("withdrawal_requests").select("status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false})
-  ]);
-  if(depositResult.error)throw depositResult.error;if(withdrawalResult.error)throw withdrawalResult.error;
-  const depositRows=depositResult.data||[],withdrawalRows=withdrawalResult.data||[];
-  deposits.textContent=String(depositRows.filter(row=>String(row.status||"").toLowerCase()==="pending").length);
-  withdrawals.textContent=String(withdrawalRows.filter(row=>String(row.status||"").toLowerCase()==="pending").length);
-  document.getElementById("dashboardDepositActivity").textContent=depositRows.length?"Latest request "+formatDate(depositRows[0].created_at):"No deposit requests yet";
-  document.getElementById("dashboardWithdrawalActivity").textContent=withdrawalRows.length?"Latest request "+formatDate(withdrawalRows[0].created_at):"No withdrawal requests yet";
- }catch(error){console.error("Dashboard request summary error:",error);deposits.textContent="—";withdrawals.textContent="—";document.getElementById("dashboardDepositActivity").textContent="Request status unavailable";document.getElementById("dashboardWithdrawalActivity").textContent="Request status unavailable"}
-}
-async function refreshDashboard(){
- const button=document.getElementById("dashboardRefreshButton"),label=document.getElementById("dashboardUpdated");
- if(button.disabled)return;button.disabled=true;button.textContent="Refreshing…";label.textContent="Updating account data…";
- try{await Promise.all([loadAccountData(),loadTrades(),loadDashboardRequests()]);label.textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
- finally{button.disabled=false;button.textContent="⟳ Refresh"}
 }
 async function loadDepositWallets(){
  const loading=document.getElementById("walletLoading"),grid=document.getElementById("walletGrid");
@@ -1041,7 +935,6 @@ document.getElementById("cryptoDepositForm").addEventListener("submit",async eve
   if(depositPreviewUrl){URL.revokeObjectURL(depositPreviewUrl);depositPreviewUrl=null}
   document.getElementById("proofPreview").classList.add("hidden");document.getElementById("proofPreviewImage").removeAttribute("src");document.getElementById("proofFileName").textContent="";
   await loadDepositHistory();
-  await loadDashboardRequests();
  }catch(error){
   console.error("Deposit submission error:",error);
   if(uploadedPath){try{await supabaseClient.storage.from("deposit-proofs").remove([uploadedPath])}catch(cleanupError){console.error("Deposit proof cleanup error:",cleanupError)}}
@@ -1088,54 +981,35 @@ function showWithdrawalMethod(method){
   const crypto=document.getElementById("cryptoWithdrawal"),bank=document.getElementById("bankWithdrawal"),cryptoButton=document.getElementById("cryptoTabButton"),bankButton=document.getElementById("bankTabButton");
  if(method==="bank"){crypto.classList.add("hidden");bank.classList.remove("hidden");cryptoButton.classList.remove("active");bankButton.classList.add("active");cryptoButton.setAttribute("aria-selected","false");bankButton.setAttribute("aria-selected","true")}
  else{bank.classList.add("hidden");crypto.classList.remove("hidden");bankButton.classList.remove("active");cryptoButton.classList.add("active");bankButton.setAttribute("aria-selected","false");cryptoButton.setAttribute("aria-selected","true")}
- document.getElementById("withdrawalMessage").classList.add("hidden");
 }
-function showWithdrawalMessage(message,type="error"){
- const box=document.getElementById("withdrawalMessage");box.textContent=message;box.className="message-box "+type;box.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-const cryptoNetworks={BTC:["Bitcoin"],ETH:["Ethereum"],USDT:["Ethereum","TRC20","BEP20"],USDC:["Ethereum","Solana","Polygon"]};
-function updateCryptoNetworks(){const asset=document.getElementById("cryptoCurrency").value,select=document.getElementById("cryptoNetwork"),previous=select.value;select.innerHTML=cryptoNetworks[asset].map(network=>`<option value="${escapeHtml(network)}">${escapeHtml(network)}</option>`).join("");if(cryptoNetworks[asset].includes(previous))select.value=previous;}
-document.getElementById("cryptoCurrency").addEventListener("change",updateCryptoNetworks);updateCryptoNetworks();
-let pendingWithdrawal=null;
-function openWithdrawalReview(request){
- pendingWithdrawal=request;
- const rows=request.type==="crypto"?[["Withdrawal amount",request.amountText],["Asset",request.currency],["Network",request.network],["Destination wallet",request.destination]]:[["Withdrawal amount",request.amountText],["Bank",request.bankName],["Account holder",request.accountHolder],["Account number",request.accountNumber],["Country",request.country],["Routing / SWIFT",request.routing||"Not provided"]];
- document.getElementById("withdrawalReviewRows").innerHTML=rows.map(([label,value])=>`<div class="withdrawal-review-row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
- document.getElementById("withdrawalReviewCheck").checked=false;document.getElementById("confirmWithdrawalReview").disabled=true;
- document.getElementById("withdrawalReviewOverlay").classList.remove("hidden");document.getElementById("withdrawalReviewCheck").focus();
-}
-function closeWithdrawalReview(){document.getElementById("withdrawalReviewOverlay").classList.add("hidden");pendingWithdrawal=null;}
-document.getElementById("withdrawalReviewCheck").addEventListener("change",event=>{document.getElementById("confirmWithdrawalReview").disabled=!event.target.checked});
-document.getElementById("cancelWithdrawalReview").addEventListener("click",closeWithdrawalReview);
-document.getElementById("withdrawalReviewOverlay").addEventListener("click",event=>{if(event.target.id==="withdrawalReviewOverlay")closeWithdrawalReview()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.getElementById("withdrawalReviewOverlay").classList.contains("hidden"))closeWithdrawalReview()});
-document.getElementById("confirmWithdrawalReview").addEventListener("click",async()=>{
- const request=pendingWithdrawal;if(!request||!currentUser)return;
- const button=document.getElementById("confirmWithdrawalReview");button.disabled=true;button.textContent="Submitting...";
- try{
-  let result;
-  if(request.type==="crypto")result=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"crypto",withdrawal_type:"crypto",amount:request.amount,currency:request.currency,asset:request.currency,crypto_asset:request.currency,network:request.network,wallet_address:request.destination,status:"pending"});
-  else result=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"bank",withdrawal_type:"bank_transfer",amount:request.amount,currency:request.currency,account_holder:request.accountHolder,bank_name:request.bankName,account_number:request.accountNumber,bank_country:request.country,routing_or_swift:request.routing||null,status:"pending"});
-  if(result.error)throw result.error;
-  document.getElementById(request.type==="crypto"?"cryptoWithdrawalForm":"bankWithdrawalForm").reset();updateCryptoNetworks();closeWithdrawalReview();showWithdrawalMessage("Your "+(request.type==="crypto"?"crypto":"bank")+" withdrawal request has been submitted for review.","success");await loadWithdrawalHistory();await loadDashboardRequests();
- }catch(error){showWithdrawalMessage(getWithdrawalErrorMessage(error));closeWithdrawalReview()}
- finally{button.textContent="Submit request";button.disabled=true;}
-});
 document.getElementById("cryptoWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("cryptoAmount").value),currency=document.getElementById("cryptoCurrency").value,network=document.getElementById("cryptoNetwork").value,destination=document.getElementById("cryptoDestination").value.trim();
- if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
- if(!destination){showWithdrawalMessage("Enter your receiving wallet address.");return}
- if(destination!==document.getElementById("cryptoDestinationConfirm").value.trim()){showWithdrawalMessage("The wallet addresses do not match. Check both entries and try again.");return}
- openWithdrawalReview({type:"crypto",amount,currency,network,destination,amountText:amount.toLocaleString("en-US",{maximumFractionDigits:8})+" "+currency});
+ if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid withdrawal amount.");return}
+ if(!destination){alert("Enter your receiving wallet address.");return}
+ const button=document.getElementById("cryptoWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
+ try{
+  if(!withdrawalFeeLoaded)throw new Error("Your withdrawal fee is still loading. Please refresh and try again.");
+  const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"crypto",withdrawal_type:"crypto",amount:amount,currency:currency,asset:currency,crypto_asset:currency,network:network,wallet_address:destination,fee_amount:withdrawalFeeAmount,status:"pending"});
+  if(error)throw error;
+  alert("Your withdrawal request has been submitted.");document.getElementById("cryptoWithdrawalForm").reset();await loadWithdrawalHistory();
+ }catch(error){alert(getWithdrawalErrorMessage(error))}
+ finally{button.disabled=false;button.textContent="Submit Crypto Withdrawal"}
 });
 document.getElementById("bankWithdrawalForm").addEventListener("submit",async event=>{
  event.preventDefault();if(!currentUser)return;
  const amount=Number(document.getElementById("bankAmount").value),currency=document.getElementById("bankCurrency").value;
- if(!Number.isFinite(amount)||amount<=0){showWithdrawalMessage("Enter a valid withdrawal amount.");return}
- const accountNumber=document.getElementById("bankAccountNumber").value.trim(),accountNumberConfirm=document.getElementById("bankAccountNumberConfirm").value.trim();
- if(accountNumber.replace(/[\s-]/g,"").toUpperCase()!==accountNumberConfirm.replace(/[\s-]/g,"").toUpperCase()){showWithdrawalMessage("The account numbers do not match. Check both entries and try again.");return}
- openWithdrawalReview({type:"bank",amount,currency,amountText:amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+currency,bankName:document.getElementById("bankName").value.trim(),accountHolder:document.getElementById("bankAccountName").value.trim(),accountNumber,country:document.getElementById("bankCountry").value.trim(),routing:document.getElementById("bankRouting").value.trim()});
+ if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid withdrawal amount.");return}
+ const button=document.getElementById("bankWithdrawBtn");button.disabled=true;button.textContent="Submitting...";
+ try{
+  if(!withdrawalFeeLoaded)throw new Error("Your withdrawal fee is still loading. Please refresh and try again.");
+  const {error}=await supabaseClient.from("withdrawal_requests").insert({user_id:currentUser.id,method:"bank",withdrawal_type:"bank_transfer",amount:amount,currency:currency,fee_amount:withdrawalFeeAmount,account_holder:document.getElementById("bankAccountName").value.trim(),bank_name:document.getElementById("bankName").value.trim(),account_number:document.getElementById("bankAccountNumber").value.trim(),bank_country:document.getElementById("bankCountry").value.trim(),routing_or_swift:document.getElementById("bankRouting").value.trim()||null,status:"pending"});
+  if(error)throw error;
+  alert("Your bank withdrawal request has been submitted.");document.getElementById("bankWithdrawalForm").reset();await loadWithdrawalHistory();
+ }
+catch(error){alert(getWithdrawalErrorMessage(error))}
+
+ finally{button.disabled=false;button.textContent="Submit Bank Withdrawal"}
 });
 async function loadWithdrawalHistory(){
  if(!currentUser)return;
@@ -1146,7 +1020,7 @@ async function loadWithdrawalHistory(){
   const rows=data||[];
   if(!rows.length){body.innerHTML="";empty.classList.remove("hidden");return}
   empty.classList.add("hidden");
-  body.innerHTML=rows.map(item=>{const method=String(item.method||item.withdrawal_type||"—").replaceAll("_"," ");const amount=Number(item.amount);const amountText=Number.isFinite(amount)?amount.toLocaleString("en-US",{maximumFractionDigits:8}):"—";return `<tr><td style="text-transform:capitalize">${escapeHtml(method)}</td><td>${escapeHtml(amountText)}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`}).join("");
+  body.innerHTML=rows.map(item=>`<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`).join("");
  }catch(error){console.error("Withdrawal history error:",error);body.innerHTML="";empty.textContent="Withdrawal history could not be loaded.";empty.classList.remove("hidden")}
 }
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
