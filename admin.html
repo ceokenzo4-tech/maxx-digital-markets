@@ -829,6 +829,15 @@ td{color:#e5edf5}
 .field small{display:block;color:#8fa5bc;font-size:11px;line-height:1.5;margin-top:6px}
 .payoutNotice{background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.28);color:#ffd999;padding:12px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:16px}
 
+
+/* PLATFORM WITHDRAWAL FEES */
+.feeNotice{margin:16px;padding:13px 15px;background:rgba(22,140,255,.08);border:1px solid rgba(22,140,255,.22);border-radius:11px;color:#b9d6f1;font-size:12px;line-height:1.6}
+.feeNotice strong{color:#eaf5ff}
+.feeEditor{display:flex;align-items:center;gap:8px;min-width:260px}
+.feeEditor input{width:140px;min-width:100px;padding:9px 10px;background:#030c17;border:1px solid var(--border);border-radius:8px;color:white}
+.feeEditor input:focus{outline:2px solid rgba(22,140,255,.45);border-color:var(--blue)}
+.feeCurrent{font-weight:800;color:#e5edf5}
+
 </style>
 </head>
 
@@ -917,6 +926,7 @@ Manage client accounts, trades, deposits, withdrawals and public cryptocurrency 
 <button class="tab" onclick="showTab('deposits',this)">Deposits</button>
 <button class="tab" onclick="showTab('withdrawals',this)">Withdrawals</button>
 <button class="tab" onclick="showTab('audit',this)">Withdrawal Audit Log</button>
+<button class="tab" onclick="showTab('fees',this)">Withdrawal Fees</button>
 <button class="tab" onclick="showTab('wallets',this)">Deposit Wallets</button>
 </div>
 
@@ -959,6 +969,28 @@ oninput="filterClients()">
 No client account records found.
 </div>
 </div>
+</section>
+
+<!-- PLATFORM WITHDRAWAL FEES -->
+<section id="feesTab" class="panel hidden">
+  <div class="panelHeader">
+    <div>
+      <h3>Platform Withdrawal Fees</h3>
+      <p>Set the platform fee for each client. The fee is shown to the client before submission and applies to new withdrawal requests.</p>
+    </div>
+    <div class="auditFilters">
+      <input class="search" id="feeClientSearch" type="search" placeholder="Search email or User ID..." oninput="filterClientFees()">
+      <button class="btn btnPrimary btnSmall" type="button" onclick="loadClientFees()">Refresh</button>
+    </div>
+  </div>
+  <div class="feeNotice"><strong>Fee changes are prospective.</strong> Existing withdrawal requests are not changed by updating a client’s fee. This setting records the fee on future requests; it does not itself transfer or deduct funds.</div>
+  <div class="tableWrap">
+    <table>
+      <thead><tr><th>Client</th><th>User ID</th><th>Current Fee</th><th>Account Currency</th><th>New Platform Fee</th><th>Action</th></tr></thead>
+      <tbody id="clientFeesBody"></tbody>
+    </table>
+    <div id="clientFeesEmpty" class="empty hidden">No matching client accounts found.</div>
+  </div>
 </section>
 
 <!-- DEPOSITS -->
@@ -1656,6 +1688,100 @@ async function loadClients(){
 
     renderClients([]);
 
+  }
+}
+
+
+/* ============================
+   PLATFORM WITHDRAWAL FEES
+   Read and write access is restricted to verified admins through RPC.
+============================ */
+let clientFeeSettings = {};
+
+async function loadClientFees(){
+  const body = document.getElementById("clientFeesBody");
+  const empty = document.getElementById("clientFeesEmpty");
+  body.innerHTML = '<tr><td colspan="6" class="empty">Loading client fees...</td></tr>';
+  empty.classList.add("hidden");
+  try{
+    if(!clients.length) await loadClients();
+    const {data,error} = await db.rpc("admin_get_client_withdrawal_fees");
+    if(error) throw error;
+    clientFeeSettings = {};
+    (data || []).forEach(item => {
+      clientFeeSettings[String(item.user_id)] = Number(item.fee_amount || 0);
+    });
+    renderClientFees(clients);
+  }catch(error){
+    console.error("Could not load client withdrawal fees:",error);
+    body.innerHTML = "";
+    empty.textContent = "Could not load fees. Apply the admin withdrawal-fee SQL setup, then refresh. " + (error?.message || "");
+    empty.classList.remove("hidden");
+  }
+}
+
+function renderClientFees(list){
+  const body = document.getElementById("clientFeesBody");
+  const empty = document.getElementById("clientFeesEmpty");
+  if(!list.length){
+    body.innerHTML = "";
+    empty.textContent = "No matching client accounts found.";
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  body.innerHTML = list.map(client => {
+    const userId = String(client.user_id || "");
+    const currency = client.currency || "USD";
+    const currentFee = Number(clientFeeSettings[userId] || 0);
+    return `
+      <tr>
+        <td class="email">${escapeHtml(client.email || "No email")}</td>
+        <td class="userId">${escapeHtml(userId || "—")}</td>
+        <td class="feeCurrent">${escapeHtml(money(currentFee,currency))}</td>
+        <td>${escapeHtml(currency)}</td>
+        <td><div class="feeEditor"><input type="number" min="0" step="0.01" inputmode="decimal" aria-label="New platform withdrawal fee for ${escapeHtml(client.email || userId)}" value="${escapeHtml(currentFee.toFixed(2))}"><span>${escapeHtml(currency)}</span></div></td>
+        <td><button class="btn btnPrimary btnSmall" type="button" data-user-id="${escapeHtml(userId)}" onclick="saveClientWithdrawalFee(this)">Save fee</button></td>
+      </tr>`;
+  }).join("");
+}
+
+function filterClientFees(){
+  const query = document.getElementById("feeClientSearch").value.trim().toLowerCase();
+  if(!query){renderClientFees(clients);return;}
+  renderClientFees(clients.filter(client => `${client.email || ""} ${client.user_id || ""}`.toLowerCase().includes(query)));
+}
+
+async function saveClientWithdrawalFee(button){
+  const userId = button.dataset.userId;
+  const client = clients.find(item => String(item.user_id) === String(userId));
+  const input = button.closest("tr")?.querySelector('input[type="number"]');
+  const fee = Number(input?.value);
+  if(!client || !userId){alert("Could not identify this client. Refresh the fee list and try again.");return;}
+  if(!Number.isFinite(fee) || fee < 0){alert("Enter a valid non-negative platform fee.");input?.focus();return;}
+  const currency = client.currency || "USD";
+  if(!confirm(`Set the platform withdrawal fee for ${client.email || userId} to ${money(fee,currency)}?
+
+This applies to new withdrawal requests only. The fee is displayed before the client submits.`))return;
+  button.disabled = true;
+  button.textContent = "Saving...";
+  try{
+    const {error} = await db.rpc("admin_set_client_withdrawal_fee",{
+      p_user_id:userId,
+      p_fee_amount:fee
+    });
+    if(error)throw error;
+    clientFeeSettings[String(userId)] = Math.round((fee + Number.EPSILON) * 100) / 100;
+    alert(`Platform withdrawal fee saved as ${money(fee,currency)}. Existing requests were not changed.`);
+    filterClientFees();
+  }catch(error){
+    console.error("Could not save client withdrawal fee:",error);
+    alert("Could not save the platform fee. Check that the admin fee SQL setup has been applied.
+
+" + (error?.message || "Unknown database error."));
+  }finally{
+    button.disabled = false;
+    button.textContent = "Save fee";
   }
 }
 
@@ -3709,6 +3835,8 @@ function showTab(name,button){
     "clientsTab",
     "depositsTab",
     "withdrawalsTab",
+    "auditTab",
+    "feesTab",
     "walletsTab"
   ].forEach(id => {
 
@@ -3734,6 +3862,10 @@ function showTab(name,button){
 
   if(name === "audit"){
     loadWithdrawalAuditLogs();
+  }
+
+  if(name === "fees"){
+    loadClientFees();
   }
 
   if(name === "wallets"){
