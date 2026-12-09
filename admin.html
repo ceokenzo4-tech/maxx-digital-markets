@@ -1776,9 +1776,7 @@ This applies to new withdrawal requests only. The fee is displayed before the cl
     filterClientFees();
   }catch(error){
     console.error("Could not save client withdrawal fee:",error);
-    alert("Could not save the platform fee. Check that the admin fee SQL setup has been applied.
-
-" + (error?.message || "Unknown database error."));
+    alert("Could not save the platform fee. Check that the admin fee SQL setup has been applied.\n\n" + (error?.message || "Unknown database error."));
   }finally{
     button.disabled = false;
     button.textContent = "Save fee";
