@@ -3144,6 +3144,11 @@ function renderWithdrawals(){
             ${
               String(item.status || "pending").toLowerCase() === "pending"
                 ? `
+                  <div style="min-width:230px;">
+                    <label for="withdrawal-note-${escapeHtml(id)}" style="display:block;margin:0 0 5px;font-size:11px;color:#8fa5bc;">Customer update / pending reason</label>
+                    <textarea id="withdrawal-note-${escapeHtml(id)}" rows="3" maxlength="2000" placeholder="Explain what is being reviewed or what the customer needs to do.">${escapeHtml(item.admin_note||"")}</textarea>
+                    <button class="btn btnPrimary btnSmall" style="margin:5px 0 8px;" data-id="${escapeHtml(id)}" onclick="saveWithdrawalReason(this.dataset.id)">Save customer update</button>
+                  </div>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;">
                     <button class="btn btnGreen btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'approved')">Approve</button>
                     <button class="btn btnRed btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'rejected')">Reject</button>
@@ -3273,6 +3278,20 @@ async function updateWithdrawal(id,status){
     );
 
   }
+}
+
+async function saveWithdrawalReason(id){
+  const field=document.getElementById("withdrawal-note-"+id);
+  const note=field?.value.trim()||"";
+  if(!note){alert("Enter a clear update for the customer before saving.");return;}
+  try{
+    const withdrawalId=Number(id);
+    if(!Number.isSafeInteger(withdrawalId)||withdrawalId<=0)throw new Error("Invalid withdrawal request ID.");
+    const {error}=await db.rpc("admin_update_withdrawal_pending_reason",{p_withdrawal_id:withdrawalId,p_admin_note:note});
+    if(error)throw error;
+    alert("Customer update saved.");
+    await loadWithdrawals();
+  }catch(error){console.error("Withdrawal update error:",error);alert(error.message||"Could not save the customer update.");}
 }
 
 
