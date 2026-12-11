@@ -474,7 +474,7 @@ th{color:#9eb2c9}
 <div class="page-header"><div class="eyebrow">ACCOUNT ACTIVITY</div><h1>History</h1><p>View your trading, deposit and withdrawal activity.</p></div>
 <div class="section-card"><div class="section-title"><div><h2>Trading History</h2></div><button class="btn" onclick="loadTrades()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Market</th><th>Type</th><th>Volume</th><th>Result</th><th>Status</th><th>Closed</th></tr></thead><tbody id="fullTradeHistoryBody"></tbody></table><div id="fullTradeHistoryEmpty" class="empty hidden">No trading history is available yet.</div></div></div>
 <div class="section-card"><div class="section-title"><div><h2>Deposit History</h2></div><button class="btn" onclick="loadDepositHistory()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Asset</th><th>Amount</th><th>Proof</th><th>Status</th><th>Date</th></tr></thead><tbody id="historyDepositBody"></tbody></table><div id="historyDepositEmpty" class="empty hidden">No deposit requests yet.</div></div></div>
-<div class="section-card"><div class="section-title"><div><h2>Withdrawal History</h2></div><button class="btn" onclick="loadWithdrawalHistory()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Amount</th><th>Currency</th><th>Status</th><th>Date</th></tr></thead><tbody id="withdrawalHistoryBody"></tbody></table><div id="withdrawalHistoryEmpty" class="empty hidden">No withdrawal requests yet.</div></div></div>
+<div class="section-card"><div class="section-title"><div><h2>Withdrawal History</h2><p>See the latest status and any update from our team about your request.</p></div><button class="btn" onclick="loadWithdrawalHistory()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Amount</th><th>Currency</th><th>Status</th><th>Update</th><th>Date</th></tr></thead><tbody id="withdrawalHistoryBody"></tbody></table><div id="withdrawalHistoryEmpty" class="empty hidden">No withdrawal requests yet.</div></div></div>
 </section>
 
 <section id="page-profile" class="dashboard-page">
@@ -1015,12 +1015,12 @@ async function loadWithdrawalHistory(){
  if(!currentUser)return;
  const body=document.getElementById("withdrawalHistoryBody"),empty=document.getElementById("withdrawalHistoryEmpty");
  try{
-  const {data,error}=await supabaseClient.from("withdrawal_requests").select("method,withdrawal_type,amount,currency,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  const {data,error}=await supabaseClient.from("withdrawal_requests").select("method,withdrawal_type,amount,currency,status,admin_note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(error)throw error;
   const rows=data||[];
   if(!rows.length){body.innerHTML="";empty.classList.remove("hidden");return}
   empty.classList.add("hidden");
-  body.innerHTML=rows.map(item=>`<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`).join("");
+  body.innerHTML=rows.map(item=>{const state=String(item.status||"pending").toLowerCase();const update=String(item.admin_note||"").trim()||(state==="pending"?"Your request is awaiting review. We’ll post an update here when there is more information.":"—");return `<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(update)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`}).join("");
  }catch(error){console.error("Withdrawal history error:",error);body.innerHTML="";empty.textContent="Withdrawal history could not be loaded.";empty.classList.remove("hidden")}
 }
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
