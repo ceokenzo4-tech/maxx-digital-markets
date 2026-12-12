@@ -211,6 +211,71 @@ th{color:#9eb2c9}
 @media(max-width:650px){.topbar{height:64px}.main{padding:16px 13px 35px}.pro-dashboard-header{min-height:225px;padding:23px 19px;border-radius:16px}.pro-dashboard-header .welcome-title{font-size:34px}.section-card{padding:18px 15px}.professional-account-card{min-height:98px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+
+/* Client dashboard display refresh: portfolio, deposits and withdrawals */
+#page-dashboard .professional-account-grid{gap:14px;margin:14px 0 18px}
+#page-dashboard .professional-account-card{position:relative;overflow:hidden;min-height:126px;padding:20px;border-radius:15px;box-shadow:0 14px 34px rgba(0,0,0,.2);transition:transform .2s ease,border-color .2s ease}
+#page-dashboard .professional-account-card::after{content:"";position:absolute;width:110px;height:110px;right:-42px;top:-48px;border-radius:50%;background:rgba(86,169,255,.08);pointer-events:none}
+#page-dashboard .professional-account-card:hover{transform:translateY(-2px);border-color:rgba(105,175,255,.32)}
+#page-dashboard .metric-icon{width:46px;height:46px;flex-basis:46px;font-size:20px}
+#page-dashboard .metric-label{font-size:10px;letter-spacing:1px;font-weight:800}
+#page-dashboard .metric-value{font-size:clamp(21px,2vw,27px);margin:5px 0}
+#page-dashboard .metric-small{font-size:10px}
+#page-dashboard .trading-terminal-grid{gap:14px;margin-bottom:16px}
+#page-dashboard .terminal-panel{box-shadow:0 14px 34px rgba(0,0,0,.18)}
+#page-dashboard .terminal-account-balance,#page-dashboard .terminal-profit,#page-dashboard .terminal-trades{padding:18px 17px}
+#page-dashboard .terminal-account-balance strong,#page-dashboard .terminal-profit strong,#page-dashboard .terminal-trades strong{font-size:24px;letter-spacing:-.5px}
+#page-dashboard .dashboard-quick-actions{gap:12px;margin-top:14px}
+#page-dashboard .quick-action{min-height:86px;padding:16px;border-radius:12px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#page-dashboard .quick-action:hover{transform:translateY(-2px);border-color:rgba(92,157,255,.3);background:#0b2036}
+#page-deposit .page-header{position:relative;overflow:hidden;padding:27px 29px;margin-bottom:17px;border:1px solid rgba(77,202,174,.18);border-radius:17px;background:radial-gradient(ellipse at 92% 5%,rgba(40,214,151,.14),transparent 35%),linear-gradient(120deg,#102b35,#0b1b2b 72%)}
+#page-deposit .page-header::after{content:"↓";position:absolute;right:30px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(72,215,154,.22);border-radius:17px;background:rgba(72,215,154,.09);color:#75e6b3;font-size:28px;font-weight:800}
+#page-deposit .page-header .eyebrow{color:#78e6b7}
+#page-deposit .page-header h1{font-size:clamp(30px,4vw,40px);letter-spacing:-1px}
+#page-deposit .page-header p{max-width:660px;padding-right:65px}
+#page-deposit .section-card{border-radius:15px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+#page-deposit #walletGrid{gap:14px}
+#page-deposit .wallet-card{position:relative;overflow:hidden;padding:20px;border-radius:14px;background:linear-gradient(145deg,rgba(16,38,57,.98),rgba(9,24,39,.98));transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#page-deposit .wallet-card:hover{transform:translateY(-2px);border-color:rgba(85,200,232,.35)}
+#page-deposit .wallet-card.selected{border-color:#55c8e8;box-shadow:0 0 0 1px rgba(85,200,232,.2),0 14px 32px rgba(0,0,0,.2)}
+#page-deposit .wallet-top{align-items:center;padding-bottom:13px;border-bottom:1px solid var(--border)}
+#page-deposit .wallet-coin{font-size:20px;letter-spacing:-.3px}
+#page-deposit .wallet-network{padding:6px 9px;border:1px solid rgba(85,200,232,.18);border-radius:7px;background:rgba(85,200,232,.07)}
+#page-deposit .wallet-address{min-height:57px;display:flex;align-items:center;font-size:12px;line-height:1.55;border-color:rgba(148,177,211,.18)}
+#page-deposit .minimum-box{padding:13px;border-color:rgba(148,177,211,.14);background:rgba(3,13,24,.58)}
+#page-deposit .minimum-box strong{font-size:13px;color:#f4f7fc}
+#page-deposit .wallet-note{padding:10px 11px;border-radius:8px;background:rgba(255,189,102,.055);font-size:11px}
+#page-deposit .wallet-actions{grid-template-columns:1fr 1.35fr}
+#page-deposit #cryptoDepositSubmission{scroll-margin-top:90px}
+#page-deposit .deposit-selected{padding:17px 18px;border-radius:12px;background:linear-gradient(100deg,rgba(85,200,232,.1),rgba(85,200,232,.035))}
+#page-deposit .proof-upload{min-height:165px;border-color:rgba(85,200,232,.4);background:linear-gradient(145deg,rgba(13,33,51,.72),rgba(4,14,25,.85));transition:border-color .18s ease,background .18s ease}
+#page-deposit .proof-upload:hover{border-color:#55c8e8;background:rgba(85,200,232,.07)}
+#page-deposit .proof-icon{color:#78d8ed}
+#page-deposit .action-card{border-radius:12px;background:linear-gradient(120deg,rgba(14,35,54,.95),rgba(9,22,37,.95))}
+#page-deposit .action-card .btn{min-height:43px}
+#page-deposit .table-wrap,#page-history .table-wrap{background:rgba(4,14,25,.36)}
+#page-deposit th,#page-history th{padding:14px 13px;letter-spacing:.7px}
+#page-deposit td,#page-history td{padding:15px 13px}
+#page-withdraw .withdrawal-heading{box-shadow:0 14px 34px rgba(0,0,0,.17)}
+#page-withdraw .withdrawal-step{min-height:83px;border-radius:13px;background:linear-gradient(145deg,rgba(16,34,55,.92),rgba(9,22,37,.92));transition:border-color .18s ease,transform .18s ease}
+#page-withdraw .withdrawal-step:hover{transform:translateY(-2px);border-color:rgba(99,168,255,.35)}
+#page-withdraw .withdrawal-form-card{box-shadow:0 14px 34px rgba(0,0,0,.17)}
+#page-withdraw .withdrawal-history-link{margin-top:4px}
+@media(max-width:650px){
+ #page-dashboard .professional-account-card{min-height:102px;padding:14px;border-radius:12px}
+ #page-dashboard .metric-icon{width:38px;height:38px;flex-basis:38px}
+ #page-dashboard .metric-value{font-size:20px}
+ #page-dashboard .quick-action{min-height:76px}
+ #page-deposit .page-header{padding:22px 18px;border-radius:14px}
+ #page-deposit .page-header::after{right:16px;width:42px;height:42px;border-radius:13px;font-size:21px}
+ #page-deposit .page-header p{padding-right:38px;font-size:12px}
+ #page-deposit .wallet-actions{grid-template-columns:1fr}
+ #page-deposit .wallet-card{padding:16px}
+ #page-withdraw .withdrawal-steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#page-dashboard .professional-account-card,#page-dashboard .quick-action,#page-deposit .wallet-card,#page-withdraw .withdrawal-step{transition:none}}
+
 </style>
 </head>
 <body>
