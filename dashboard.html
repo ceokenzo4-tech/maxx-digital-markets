@@ -276,6 +276,56 @@ th{color:#9eb2c9}
 }
 @media(prefers-reduced-motion:reduce){#page-dashboard .professional-account-card,#page-dashboard .quick-action,#page-deposit .wallet-card,#page-withdraw .withdrawal-step{transition:none}}
 
+
+
+/* Stronger portfolio and funding hierarchy */
+.portfolio-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 14px;padding:3px 2px}
+.portfolio-section-heading .eyebrow{margin-bottom:6px}
+.portfolio-section-heading h2{font-size:23px;letter-spacing:-.7px;margin-bottom:5px}
+.portfolio-section-heading p{color:var(--muted);font-size:12px}
+.portfolio-live-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;border:1px solid rgba(72,215,154,.2);background:rgba(72,215,154,.07);color:#8de7bc;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.portfolio-live-pill i{width:7px;height:7px;border-radius:50%;background:#48d79a;box-shadow:0 0 10px rgba(72,215,154,.8)}
+#page-dashboard .professional-account-grid{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+#page-dashboard .professional-account-card{min-height:140px;padding:23px;border-radius:16px}
+#page-dashboard .professional-account-card:first-child{background:radial-gradient(ellipse at 100% 0%,rgba(78,177,255,.16),transparent 48%),linear-gradient(135deg,#112b46,#0b1a2d);border-color:rgba(88,166,255,.25)}
+#page-dashboard .professional-account-card:first-child .metric-value{font-size:clamp(26px,2.5vw,34px);color:#fff}
+#page-dashboard .professional-account-card:first-child .metric-icon{background:rgba(73,154,255,.17);color:#86c5ff}
+#page-dashboard .professional-account-card:nth-child(2) .metric-value{color:#52dfa3}
+#page-dashboard .market-ticker{min-height:72px}
+#page-dashboard .market-select-button{padding:14px;border-radius:11px}
+#page-dashboard .trading-terminal-grid{margin-top:3px}
+.deposit-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 15px}
+.deposit-step{display:flex;align-items:center;gap:12px;min-width:0;padding:15px;border:1px solid rgba(72,215,154,.15);border-radius:13px;background:linear-gradient(145deg,rgba(17,43,54,.9),rgba(9,24,38,.94))}
+.deposit-step>span{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(72,215,154,.11);color:#7ee4b2;font-size:10px;font-weight:900}
+.deposit-step strong,.deposit-step small{display:block}.deposit-step strong{font-size:12px;margin-bottom:4px}.deposit-step small{color:var(--muted);font-size:10px;line-height:1.4}
+#page-deposit .section-title{align-items:center}
+#page-deposit .section-title .btn{border:1px solid rgba(148,177,211,.16);background:rgba(18,40,62,.8)}
+#page-deposit #cryptoDepositSubmission .section-title{padding-bottom:14px;border-bottom:1px solid var(--border)}
+#page-deposit #submitDepositBtn{min-width:230px;box-shadow:0 8px 20px rgba(52,126,233,.2)}
+#page-withdraw .withdrawal-heading{min-height:158px}
+#page-withdraw .withdrawal-heading-copy .eyebrow{color:#7dbaff}
+#page-withdraw .withdrawal-step-number{border:1px solid rgba(94,165,255,.16)}
+#page-withdraw .withdrawal-fee-preview{min-height:48px}
+#page-withdraw .method-tabs{margin-bottom:22px}
+#page-withdraw .form-grid{column-gap:18px;row-gap:4px}
+#page-withdraw .field label{margin-bottom:8px}
+#page-withdraw .withdrawal-form-card .btn-primary{box-shadow:0 8px 20px rgba(52,126,233,.2)}
+@media(max-width:900px){#page-dashboard .professional-account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .portfolio-section-heading{align-items:flex-start;margin-bottom:12px}
+ .portfolio-section-heading h2{font-size:20px}
+ .portfolio-live-pill{padding:7px 9px;font-size:9px}
+ #page-dashboard .professional-account-grid{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:19px}
+ #page-dashboard .professional-account-card{min-height:105px;padding:14px}
+ #page-dashboard .professional-account-card:first-child{grid-column:1/-1;min-height:118px}
+ #page-dashboard .professional-account-card:first-child .metric-value{font-size:27px}
+ #page-dashboard .professional-account-card:last-child{grid-column:auto}
+ .deposit-steps{grid-template-columns:1fr;gap:8px}
+ .deposit-step{padding:12px}
+ #page-deposit #submitDepositBtn{width:100%}
+}
+@media(max-width:420px){#page-dashboard .professional-account-grid{grid-template-columns:1fr}.portfolio-live-pill{font-size:8px}#page-dashboard .professional-account-card:first-child,#page-dashboard .professional-account-card:last-child{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -319,6 +369,13 @@ th{color:#9eb2c9}
 </div>
 </div>
 
+<div class="portfolio-section-heading"><div><div class="eyebrow">YOUR ACCOUNT AT A GLANCE</div><h2>Portfolio overview</h2><p>Balance and trading performance in one place.</p></div><span class="portfolio-live-pill"><i></i> Live account</span></div>
+<div class="professional-account-grid">
+<div class="professional-account-card"><div class="metric-icon">◫</div><div><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="accountBalance">$0.00</div><div class="metric-small">Available account balance</div></div></div>
+<div class="professional-account-card"><div class="metric-icon green-icon">↗</div><div><div class="metric-label">TOTAL PROFIT</div><div class="metric-value profit-positive" id="totalProfit">$0.00</div><div class="metric-small">Trading performance</div></div></div>
+<div class="professional-account-card"><div class="metric-icon blue-icon">⇄</div><div><div class="metric-label">TOTAL TRADES</div><div class="metric-value" id="totalTrades">0</div><div class="metric-small">Recorded trades</div></div></div>
+</div>
+
 <div class="section-title" style="margin:0 0 9px">
 <div><h2>Live Market Quotes</h2></div>
 </div>
@@ -350,12 +407,6 @@ th{color:#9eb2c9}
 <button type="button" class="market-select-button" data-symbol="OANDA:XAUUSD" data-name="XAU/USD" data-description="Gold / U.S. Dollar" data-icon="●" data-color="#c58c10"><strong>● XAU/USD</strong><span>Gold / U.S. Dollar</span></button>
 <button type="button" class="market-select-button" data-symbol="FX:EURUSD" data-name="EUR/USD" data-description="Euro / U.S. Dollar" data-icon="🇪🇺" data-color="#145bc7"><strong>🇪🇺 EUR/USD</strong><span>Euro / U.S. Dollar</span></button>
 <button type="button" class="market-select-button" data-symbol="FX:GBPUSD" data-name="GBP/USD" data-description="Pound / U.S. Dollar" data-icon="🇬🇧" data-color="#6a55b5"><strong>🇬🇧 GBP/USD</strong><span>Pound / U.S. Dollar</span></button>
-</div>
-
-<div class="professional-account-grid">
-<div class="professional-account-card"><div class="metric-icon">◫</div><div><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="accountBalance">$0.00</div><div class="metric-small">Available account balance</div></div></div>
-<div class="professional-account-card"><div class="metric-icon green-icon">↗</div><div><div class="metric-label">TOTAL PROFIT</div><div class="metric-value profit-positive" id="totalProfit">$0.00</div><div class="metric-small">Trading performance</div></div></div>
-<div class="professional-account-card"><div class="metric-icon blue-icon">⇄</div><div><div class="metric-label">TOTAL TRADES</div><div class="metric-value" id="totalTrades">0</div><div class="metric-small">Recorded trades</div></div></div>
 </div>
 
 <div class="trading-terminal-grid">
@@ -478,6 +529,7 @@ th{color:#9eb2c9}
   </p>
 </section>  <section id="page-deposit" class="dashboard-page">
 <div class="page-header"><div class="eyebrow">FUND ACCOUNT</div><h1>Deposit</h1><p>Select a cryptocurrency wallet, complete your payment and upload your payment screenshot for review.</p></div>
+<div class="deposit-steps" aria-label="Deposit steps"><div class="deposit-step"><span>01</span><div><strong>Choose wallet</strong><small>Select the asset and network</small></div></div><div class="deposit-step"><span>02</span><div><strong>Send payment</strong><small>Use the address shown below</small></div></div><div class="deposit-step"><span>03</span><div><strong>Submit proof</strong><small>Upload your payment screenshot</small></div></div></div>
 <div class="section-card">
 <div class="section-title"><div><h2>Cryptocurrency Deposit</h2><p>Select the wallet that you used to make your payment.</p></div><button class="btn" onclick="loadDepositWallets()">Refresh</button></div>
 <div id="walletLoading" class="empty">Loading deposit wallets...</div><div id="walletGrid" class="wallet-grid"></div>
