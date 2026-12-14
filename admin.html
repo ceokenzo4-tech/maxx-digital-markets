@@ -397,6 +397,10 @@ td{color:#e5edf5}
   color:#ffd280;
   background:rgba(255,181,71,.12);
 }
+.status.under_review,.status.processing{
+  color:#83caff;
+  background:rgba(69,144,255,.14);
+}
 
 .status.approved,
 .status.completed,
@@ -1553,12 +1557,8 @@ function formatDate(value){
 function statusBadge(status){
   const text = String(status || "pending").toLowerCase();
   const clean = text.replace(/[^a-z_-]/g,"");
-
-  return `
-    <span class="status ${escapeHtml(clean)}">
-      ${escapeHtml(text)}
-    </span>
-  `;
+  const label = text === "under_review" ? "Under review" : text.replace(/_/g," ");
+  return `<span class="status ${escapeHtml(clean)}">${escapeHtml(label)}</span>`;
 }
 
 /* ============================
@@ -2863,9 +2863,8 @@ async function loadWithdrawals(){
   }
 
   const pending =
-    withdrawals.filter(
-      item =>
-        String(item.status || "").toLowerCase() === "pending"
+    withdrawals.filter(item =>
+      ["pending","under_review","processing"].includes(String(item.review_status || item.status || "pending").toLowerCase())
     ).length;
 
   document.getElementById("withdrawalCount").textContent =
@@ -2910,6 +2909,7 @@ function renderWithdrawals(){
         item.user_id ||
         "Client";
 
+      const effectiveStatus = String(item.review_status || item.status || "pending").toLowerCase();
       const amount =
         Number(item.amount || 0);
 
@@ -3126,7 +3126,7 @@ function renderWithdrawals(){
           </td>
 
           <td>
-            ${statusBadge(item.status)}
+            ${statusBadge(effectiveStatus)}
             <div class="payoutMeta">
               <div><strong>Payout:</strong> ${escapeHtml(item.payout_status || (String(item.status).toLowerCase()==="completed" ? "completed" : "not_started"))}</div>
               ${item.payment_method ? `<div><strong>Method:</strong> ${escapeHtml(item.payment_method)}</div>` : ""}
@@ -3142,27 +3142,32 @@ function renderWithdrawals(){
 
           <td>
             ${
-              String(item.status || "pending").toLowerCase() === "pending"
-                ? `
-                  <div style="min-width:230px;">
-                    <label for="withdrawal-note-${escapeHtml(id)}" style="display:block;margin:0 0 5px;font-size:11px;color:#8fa5bc;">Customer update / pending reason</label>
-                    <textarea id="withdrawal-note-${escapeHtml(id)}" rows="3" maxlength="2000" placeholder="Explain what is being reviewed or what the customer needs to do.">${escapeHtml(item.admin_note||"")}</textarea>
-                    <button class="btn btnPrimary btnSmall" style="margin:5px 0 8px;" data-id="${escapeHtml(id)}" onclick="saveWithdrawalReason(this.dataset.id)">Save customer update</button>
-                  </div>
-                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                    <button class="btn btnGreen btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'approved')">Approve</button>
-                    <button class="btn btnRed btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'rejected')">Reject</button>
-                  </div>
-                `
+              !["approved","rejected","completed","cancelled"].includes(effectiveStatus)
+                ? (() => {
+                    const state = effectiveStatus;
+                    const next = state === "pending" ? "under_review" : state === "under_review" ? "processing" : null;
+                    const nextLabel = next === "under_review" ? "Move to Under Review" : "Move to Processing";
+                    return `
+                      <div style="min-width:230px;">
+                        <label for="withdrawal-note-${escapeHtml(id)}" style="display:block;margin:0 0 5px;font-size:11px;color:#8fa5bc;">Customer update</label>
+                        <textarea id="withdrawal-note-${escapeHtml(id)}" rows="3" maxlength="2000" placeholder="Share a brief status update with the client.">${escapeHtml(item.admin_note||"")}</textarea>
+                        ${next ? `<button class="btn btnPrimary btnSmall" style="margin:5px 0 8px;" data-id="${escapeHtml(id)}" data-status="${next}" onclick="updateWithdrawalStatus(this.dataset.id,this.dataset.status)">${nextLabel}</button>` : ""}
+                        <button class="btn btnPrimary btnSmall" style="margin:5px 0 8px;" data-id="${escapeHtml(id)}" onclick="saveWithdrawalReason(this.dataset.id)">Save customer update</button>
+                      </div>
+                      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                        ${state === "processing" ? `<button class="btn btnGreen btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'approved')">Approve</button>` : ""}
+                        ${["pending","under_review","processing"].includes(state) ? `<button class="btn btnRed btnSmall" data-id="${escapeHtml(id)}" onclick="updateWithdrawal(this.dataset.id,'rejected')">Reject</button>` : ""}
+                      </div>`;
+                  })()
                 : ""
             }
             ${
-              ["approved","processing"].includes(String(item.status || "").toLowerCase()) && item.payout_status !== "completed"
+              effectiveStatus === "approved" && item.payout_status !== "completed"
                 ? `<button class="btn btnPrimary btnSmall payoutAction" type="button" data-id="${escapeHtml(id)}" onclick="openPayoutModal(this.dataset.id)">Record Manual Payout</button>`
                 : ""
             }
             ${
-              String(item.status || "").toLowerCase() === "completed"
+              effectiveStatus === "completed"
                 ? `<div style="color:#59e4a9;font-size:12px;font-weight:700;">Payment recorded</div>`
                 : ""
             }
@@ -3175,6 +3180,36 @@ function renderWithdrawals(){
       `;
 
     }).join("");
+}
+
+/* All workflow transitions use the admin_update_withdrawal_status Supabase RPC.
+   Final decisions delegate to admin_process_withdrawal so its balance and audit logic remains in force. */
+async function updateWithdrawalStatus(id,status){
+  const next = String(status || "").toLowerCase();
+  if(!["under_review","processing","approved","rejected"].includes(next)){ alert("Invalid withdrawal status."); return; }
+  const item = withdrawals.find(row => String(row.id) === String(id));
+  const current = String(item?.review_status || item?.status || "pending").toLowerCase();
+  const validTransition = (current === "pending" && next === "under_review") ||
+    (current === "under_review" && next === "processing") ||
+    (current === "processing" && next === "approved") ||
+    (["pending","under_review","processing"].includes(current) && next === "rejected");
+  if(!validTransition){ alert("This withdrawal is no longer eligible for that status change. Refresh the list."); return; }
+  const note = document.getElementById("withdrawal-note-"+id)?.value.trim() || "";
+  const targetLabel = next === "under_review" ? "Under Review" : next === "processing" ? "Processing" : next[0].toUpperCase()+next.slice(1);
+  if(!confirm("Move withdrawal #"+id+" to "+targetLabel+"?")) return;
+  try{
+    const withdrawalId=Number(id);
+    if(!Number.isSafeInteger(withdrawalId)||withdrawalId<=0) throw new Error("Invalid withdrawal request ID.");
+    const {error}=await db.rpc("admin_update_withdrawal_status",{
+      p_withdrawal_id:withdrawalId,p_status:next,p_admin_note:note || null
+    });
+    if(error) throw error;
+    alert("Withdrawal status updated to "+targetLabel+".");
+    await loadWithdrawals();
+  }catch(error){
+    console.error("Withdrawal status update error:",error);
+    alert("Could not update withdrawal status. Confirm the admin_update_withdrawal_status database function is installed.\n\n"+(error?.message||"Unknown database error."));
+  }
 }
 
 async function updateWithdrawal(id,status){
@@ -3190,6 +3225,13 @@ async function updateWithdrawal(id,status){
     String(status || "")
       .toLowerCase()
       .trim();
+
+  const currentItem = withdrawals.find(row => String(row.id) === String(id));
+  const currentStatus = String(currentItem?.review_status || currentItem?.status || "pending").toLowerCase();
+  if(normalizedStatus === "approved" && currentStatus !== "processing"){
+    alert("Move the withdrawal to Processing before approving it.");
+    return;
+  }
 
   if(
     normalizedStatus !== "approved" &&
@@ -3239,7 +3281,7 @@ async function updateWithdrawal(id,status){
 
     const {data,error} =
       await db.rpc(
-        "admin_process_withdrawal",
+        "admin_update_withdrawal_status",
         {
           p_withdrawal_id:withdrawalId,
           p_status:normalizedStatus,
@@ -3273,7 +3315,7 @@ async function updateWithdrawal(id,status){
     );
 
     alert(
-      "Could not process withdrawal request.\n\n" +
+      "Could not process withdrawal request. Confirm the withdrawal workflow SQL migration has been applied.\n\n" +
       (error?.message || "Unknown database error.")
     );
 
@@ -3305,8 +3347,8 @@ function openPayoutModal(id){
   const item = withdrawals.find(row => String(row.id) === String(id));
   if(!item){ alert("Withdrawal request could not be found."); return; }
   const status = String(item.status || "").toLowerCase();
-  if(!["approved","processing"].includes(status)){
-    alert("Only approved or processing withdrawals can be marked as paid.");
+  if(status !== "approved"){
+    alert("Only approved withdrawals can be marked as paid.");
     return;
   }
   if(item.payout_status === "completed" || item.paid_at){
@@ -3344,7 +3386,7 @@ async function saveManualPayout(){
   if(file.size > 5 * 1024 * 1024){ alert("Evidence file must be 5 MB or smaller."); return; }
 
   const item = withdrawals.find(row => String(row.id) === String(id));
-  if(!item || !["approved","processing"].includes(String(item.status || "").toLowerCase())){
+  if(!item || String(item.status || "").toLowerCase() !== "approved"){
     alert("This withdrawal is no longer eligible for payout recording. Refresh the list.");
     return;
   }

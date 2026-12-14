@@ -116,6 +116,7 @@ th{background:#04121f;color:#8195ad;text-transform:uppercase;font-size:9px}
 .trade-type.buy,.status.approved,.status.completed,.status.closed{color:#59e4a9;background:rgba(56,220,139,.12)}
 .trade-type.sell,.status.rejected,.status.failed,.status.cancelled{color:#ff8d96;background:rgba(255,92,105,.12)}
 .status.pending,.status.open{color:#ffd280;background:rgba(255,181,71,.12)}
+.status.under_review,.status.processing{color:#83caff;background:rgba(69,144,255,.14)}
 .recent-trades-panel{margin-bottom:10px}
 .view-history-button{border:0;background:transparent;color:#2aa8ff;font-size:10px;font-weight:900}
 .dashboard-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -662,9 +663,10 @@ function formatDate(value){
  return Number.isNaN(date.getTime())?"—":date.toLocaleString();
 }
 function statusBadge(status){
- const text=status||"pending";
- const clean=String(text).toLowerCase().replace(/[^a-z_-]/g,"");
- return `<span class="status ${escapeHtml(clean)}">${escapeHtml(text)}</span>`;
+ const text=String(status||"pending").toLowerCase();
+ const clean=text.replace(/[^a-z_-]/g,"");
+ const label=text==="under_review"?"Under review":text.replace(/_/g," ");
+ return `<span class="status ${escapeHtml(clean)}">${escapeHtml(label)}</span>`;
 }
 function showDepositMessage(message,type){
  const box=document.getElementById("depositMessage");
@@ -1132,12 +1134,12 @@ async function loadWithdrawalHistory(){
  if(!currentUser)return;
  const body=document.getElementById("withdrawalHistoryBody"),empty=document.getElementById("withdrawalHistoryEmpty");
  try{
-  const {data,error}=await supabaseClient.from("withdrawal_requests").select("method,withdrawal_type,amount,currency,status,admin_note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  const {data,error}=await supabaseClient.from("withdrawal_requests").select("method,withdrawal_type,amount,currency,status,review_status,admin_note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(error)throw error;
   const rows=data||[];
   if(!rows.length){body.innerHTML="";empty.classList.remove("hidden");return}
   empty.classList.add("hidden");
-  body.innerHTML=rows.map(item=>{const state=String(item.status||"pending").toLowerCase();const update=String(item.admin_note||"").trim()||(state==="pending"?"Your request is awaiting review. We’ll post an update here when there is more information.":"—");return `<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(item.status)}</td><td>${escapeHtml(update)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`}).join("");
+  body.innerHTML=rows.map(item=>{const state=String(item.review_status||item.status||"pending").toLowerCase();const update=String(item.admin_note||"").trim()||({pending:"Your request is awaiting review.",under_review:"Your request is under review.",processing:"Your withdrawal is being processed.",approved:"Your withdrawal has been approved."}[state]||"—");return `<tr><td>${escapeHtml(item.method||item.withdrawal_type||"—")}</td><td>${escapeHtml(item.amount??"—")}</td><td>${escapeHtml(item.currency||"—")}</td><td>${statusBadge(state)}</td><td>${escapeHtml(update)}</td><td>${escapeHtml(formatDate(item.created_at))}</td></tr>`}).join("");
  }catch(error){console.error("Withdrawal history error:",error);body.innerHTML="";empty.textContent="Withdrawal history could not be loaded.";empty.classList.remove("hidden")}
 }
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
